@@ -3,9 +3,15 @@ export const site = {
   name: 'آکای تراول',
   fullName: 'آژانس مسافرتی آکای تراول',
   license: 'دارای مجوز رسمی گردشگری',
+
   phone: '09143403431',
   phoneIntl: '+989143403431',
+
+  officePhone: '04433465524',
+  officePhoneIntl: '+984433465524',
+
   whatsapp: 'https://wa.me/989143403431',
+
   location: 'ارومیه، ایران',
   slogan: 'برنامه‌ریزی و خدمات سفر از ارومیه',
   url: 'https://turmur.ir',
@@ -55,8 +61,14 @@ export const site = {
 
     services: [
       { label: 'بلیط وان به استانبول', to: '/flights/van-istanbul' },
-      { label: 'بلیط استانبول به مقاصد بین‌المللی', to: '/flights/istanbul-worldwide' },
-      { label: 'تاکسی ارومیه به فرودگاه وان', to: '/taxi/urmia-van-airport' },
+      {
+        label: 'بلیط استانبول به مقاصد بین‌المللی',
+        to: '/flights/istanbul-worldwide',
+      },
+      {
+        label: 'تاکسی ارومیه به فرودگاه وان',
+        to: '/taxi/urmia-van-airport',
+      },
     ],
 
     company: [
