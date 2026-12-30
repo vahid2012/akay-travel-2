@@ -116,25 +116,25 @@ export default function JourneyProgress() {
     <section dir={rtl ? 'rtl' : 'ltr'} aria-label={journey.title} className="relative isolate overflow-hidden border-b border-slate-200/70 bg-gradient-to-l from-slate-950 via-slate-900 to-slate-800 text-white shadow-sm">
       <div className="pointer-events-none absolute -left-16 -top-24 h-48 w-48 rounded-full bg-teal-400/10 blur-3xl" />
       <div className="pointer-events-none absolute -right-12 -bottom-28 h-48 w-48 rounded-full bg-cyan-400/10 blur-3xl" />
-      <div className="relative mx-auto max-w-7xl px-4 py-4 sm:py-5">
+      <div className="relative mx-auto max-w-7xl px-4 py-6 sm:py-7">
         <div className="mb-4 flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-teal-300/25 bg-teal-300/10 text-teal-200 shadow-[0_0_24px_rgba(45,212,191,0.12)]">
-              <Icon size={20} strokeWidth={1.8} />
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-teal-300/25 bg-teal-300/10 text-teal-200 shadow-[0_0_24px_rgba(45,212,191,0.12)]">
+              <Icon size={23} strokeWidth={1.8} />
             </div>
             <div className="min-w-0">
-              <h2 className="truncate text-sm font-bold tracking-tight text-white sm:text-base">{journey.title}</h2>
-              <p className="mt-0.5 text-[11px] text-slate-300 sm:text-xs">{journey.caption}</p>
+              <h2 className="truncate text-base font-bold tracking-tight text-white sm:text-lg">{journey.title}</h2>
+              <p className="mt-0.5 text-xs text-slate-300 sm:text-sm">{journey.caption}</p>
             </div>
           </div>
           <div className="shrink-0 text-start">
-            <span className="block text-lg font-extrabold tabular-nums text-teal-200">{progress}%</span>
+            <span className="block text-xl font-extrabold tabular-nums text-teal-200">{progress}%</span>
             <span className="text-[9px] text-slate-400">{journey.progressLabel}</span>
           </div>
         </div>
 
         <div className="relative px-1 pb-1">
-          <div className="absolute left-[5%] right-[5%] top-[13px] h-[3px] overflow-hidden rounded-full bg-white/10">
+          <div className="absolute left-[5%] right-[5%] top-[17px] h-[4px] overflow-hidden rounded-full bg-white/10">
             <div className="h-full rounded-full bg-gradient-to-r from-teal-300 via-cyan-300 to-sky-400 transition-[width] duration-300 ease-out" style={{ width: progress + '%' }} />
             <div className="absolute inset-y-0 left-0 w-1/3 animate-[journey-shimmer_2.4s_linear_infinite] bg-gradient-to-r from-transparent via-white/50 to-transparent" />
           </div>
@@ -144,17 +144,17 @@ export default function JourneyProgress() {
               const active = index === activeStage;
               return (
                 <div key={stage} className="flex min-w-0 flex-col items-center gap-2 text-center">
-                  <span className={`relative z-10 flex h-7 w-7 items-center justify-center rounded-full border text-[10px] font-bold transition-all duration-500 ${active ? 'scale-110 border-teal-200 bg-teal-300 text-slate-950 shadow-[0_0_0_5px_rgba(45,212,191,0.12),0_0_22px_rgba(45,212,191,0.45)]' : reached ? 'border-teal-300/70 bg-teal-400/20 text-teal-100' : 'border-white/20 bg-slate-800 text-slate-400'}`}>
+                  <span className={`relative z-10 flex h-9 w-9 items-center justify-center rounded-full border text-xs font-bold transition-all duration-500 ${active ? 'scale-110 border-teal-200 bg-teal-300 text-slate-950 shadow-[0_0_0_5px_rgba(45,212,191,0.12),0_0_22px_rgba(45,212,191,0.45)]' : reached ? 'border-teal-300/70 bg-teal-400/20 text-teal-100' : 'border-white/20 bg-slate-800 text-slate-400'}`}>
                     {active ? <span className="absolute inset-[-5px] animate-ping rounded-full border border-teal-300/30" /> : null}
                     <span className="relative">{index + 1}</span>
                   </span>
-                  <span className={`max-w-full truncate text-[9px] font-medium sm:text-[11px] ${active ? 'text-teal-200' : reached ? 'text-slate-200' : 'text-slate-500'}`}>{stage}</span>
+                  <span className={`max-w-full truncate text-[10px] font-semibold sm:text-xs ${active ? 'text-teal-200' : reached ? 'text-slate-200' : 'text-slate-500'}`}>{stage}</span>
                 </div>
               );
             })}
           </div>
         </div>
-        <div className="mt-2 flex items-center justify-between gap-2 text-[9px] text-slate-400">
+        <div className="mt-3 flex items-center justify-between gap-2 text-[10px] sm:text-xs text-slate-400">
           <span className="flex min-w-0 items-center gap-1"><span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-teal-300" />{journey.currentLabel}: {journey.stages[activeStage]}</span>
           <span className="flex shrink-0 items-center gap-1">{journey.updateHint} <DirectionArrow size={11} /></span>
         </div>
