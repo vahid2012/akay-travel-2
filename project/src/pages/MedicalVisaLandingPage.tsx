@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, BadgeCheck, BookOpenCheck, ClipboardList, Globe2, MessageCircle, ShieldCheck } from 'lucide-react';
 import SeoHead from '@/components/SeoHead';
 import { site, waLink } from '@/data/site';
@@ -19,17 +19,16 @@ const topics: Record<string, { title: string; keyword: string; description: stri
   companion: { title: 'ویزای همراه بیمار برای سفر درمانی به ایران', keyword: 'ویزای همراه بیمار ایران شرایط و مدارک', description: 'نکات اولیه درباره سفر همراه بیمار، مدارک مستقل و لزوم استعلام وضعیت ویزا و اقامت همراه.', points: ['همراه باید شرایط ورود و اقامت خود را جداگانه بررسی کند','مدارک هویتی و نسبت همراه با بیمار ممکن است درخواست شود','صدور مجوز همراه را قطعی فرض نکنید','مدت اقامت همراه را با مدت درمان و نقاهت هماهنگ کنید','پیش از رزرو سفر، پاسخ مرجع رسمی را دریافت کنید'], faq: [{q:'آیا همراه بیمار به‌صورت خودکار ویزا می‌گیرد؟',a:'خیر. شرایط همراه باید جداگانه بررسی شود و صدور ویزا یا اجازه ورود او تضمین‌شده نیست.'},{q:'آیا همراه می‌تواند بیشتر از بیمار بماند؟',a:'مدت اقامت هر شخص تابع مجوز و مقررات مربوط به خودش است. پیش از سفر از مرجع رسمی استعلام کنید.'}] },
 };
 export default function MedicalVisaLandingPage() {
-  const { country, topic } = useParams<{country?:string;topic?:string}>();
-  const market = country ? countries[country] : undefined;
-  const guide = topic ? topics[topic] : undefined;
-  const invalid = (country && !market) || (topic && !guide) || (country && topic);
-  const root = !country && !topic;
+  const { slug } = useParams<{slug?:string}>();
+  const market = slug ? countries[slug] : undefined;
+  const guide = slug ? topics[slug] : undefined;
+  const invalid = Boolean(slug && !market && !guide);
   const heading = market ? market.keyword : guide ? guide.keyword : 'ویزای درمانی ایران نوع T';
   const title = (market ? market.keyword + '؛ شرایط و مسیر درخواست' : guide ? guide.title : 'ویزای درمانی ایران (T Visa)؛ شرایط، مدارک و مراحل') + ' | آکای تراول';
   const description = market ? market.intro : guide ? guide.description : 'راهنمای جامع ویزای درمانی ایران نوع T، شرایط، مدارک لازم، هزینه‌ها، همراه بیمار و مسیر درخواست برای متقاضیان کشورهای همسایه.';
-  const canonical = site.url + '/visa/iran-medical' + (country ? '/' + country : topic ? '/' + topic : '');
+  const canonical = site.url + '/visa/iran-medical' + (slug ? '/' + slug : '');
   const faq = guide?.faq || (market ? [{q:'آیا برای سفر درمانی به ایران حتماً ویزای T لازم است؟',a:'این موضوع به تابعیت، نوع گذرنامه، مدت اقامت و مقررات جاری بستگی دارد. پیش از سفر از مرجع رسمی استعلام کنید.'},{q:'پیش‌نیاز ویزای درمانی نوع T چیست؟',a:'سامانه رسمی وزارت امور خارجه نامه تأیید یکی از مراکز درمانی مجاز را از مدارک لازم اعلام کرده است.'}] : [{q:'ویزای درمانی ایران چیست؟',a:'ویزای نوع T برای اتباع خارجی متقاضی سفر به ایران با هدف درمان تعریف شده و طبق سامانه رسمی به نامه تأیید مرکز درمانی مجاز نیاز دارد.'},{q:'آیا نامه مرکز درمانی صدور ویزا را تضمین می‌کند؟',a:'خیر. پذیرش مرکز درمانی و تصمیم صدور ویزا دو موضوع جدا هستند؛ تصمیم نهایی با مراجع رسمی است.'},{q:'هزینه ویزای درمانی ایران چقدر است؟',a:'تعرفه بر اساس تابعیت و محل اقدام ممکن است متفاوت باشد و باید از سامانه یا نمایندگی رسمی استعلام شود.'}]);
-  if (invalid) return <SeoHead title="صفحه یافت نشد | آکای تراول" description="صفحه مورد نظر پیدا نشد." canonical={site.url + '/visa/iran-medical'}/>;
+  if (invalid) return <Navigate to="/visa/iran-medical" replace />;
   const countriesList = Object.entries(countries);
   const topicsList = Object.entries(topics);
   const jsonLd = [
@@ -64,7 +63,7 @@ export default function MedicalVisaLandingPage() {
           <section className="mt-9"><h2 className="text-2xl font-bold">پرسش‌های متداول</h2><div className="mt-4 space-y-3">{faq.map(item=><details key={item.q} className="group rounded-xl border border-gray-100 p-5"><summary className="cursor-pointer list-none font-bold flex justify-between gap-4">{item.q}<span className="text-primary-700">+</span></summary><p className="mt-3 text-sm text-gray-600 leading-7">{item.a}</p></details>)}</div></section>
         </div>
         <aside className="space-y-5">
-          <div className="rounded-2xl bg-primary-50 p-5"><div className="flex items-center gap-2 font-bold text-primary-900"><ClipboardList size={20}/> راهنما بر اساس کشور</div><div className="mt-4 space-y-2">{countriesList.map(([slug,item])=><Link key={slug} to={'/visa/iran-medical/'+slug} className={'flex items-center justify-between rounded-lg px-3 py-2 text-sm hover:bg-white '+(country===slug?'bg-white font-bold text-primary-800':'text-gray-700')}><span>{item.name}</span><ArrowLeft size={14}/></Link>)}</div></div>
+          <div className="rounded-2xl bg-primary-50 p-5"><div className="flex items-center gap-2 font-bold text-primary-900"><ClipboardList size={20}/> راهنما بر اساس کشور</div><div className="mt-4 space-y-2">{countriesList.map(([slug,item])=><Link key={slug} to={'/visa/iran-medical/'+slug} className={'flex items-center justify-between rounded-lg px-3 py-2 text-sm hover:bg-white '+(market?.en===item.en?'bg-white font-bold text-primary-800':'text-gray-700')}><span>{item.name}</span><ArrowLeft size={14}/></Link>)}</div></div>
           <div className="rounded-2xl border border-gray-100 p-5"><ShieldCheck className="text-primary-700" size={24}/><h3 className="mt-3 font-bold">حفظ حریم خصوصی</h3><p className="mt-2 text-sm text-gray-600 leading-7">در پیام اولیه مدارک پزشکی یا اطلاعات حساس ارسال نکنید. برای بررسی پرونده باید مسیر امن و رضایت آگاهانه فراهم شود.</p></div>
           <div className="rounded-2xl bg-primary-900 p-5 text-white"><h3 className="font-bold">نیاز به راهنمایی اولیه دارید؟</h3><p className="mt-2 text-sm text-white/75 leading-7">کشور مبدأ و زبان ترجیحی را اعلام کنید تا مسیر بررسی اولیه مشخص شود.</p><a href={waLink('راهنمای ویزای درمانی ایران')} target="_blank" rel="nofollow noopener" className="mt-4 inline-flex w-full justify-center rounded-xl bg-green-500 px-4 py-3 font-bold">گفتگو در واتساپ</a></div>
         </aside>
