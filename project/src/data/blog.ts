@@ -355,6 +355,88 @@ export const blogPosts: BlogPost[] = [
     relatedTours: [],
     relatedHotels: [],
   },
+
+  {
+    slug: 'turkiye-medical-visa-iran-turkish',
+    title: 'İran’da Tedavi İçin Türkiye’den Seyahat: Vize ve Başvuru Rehberi',
+    metaTitle: 'Türkiye Vatandaşları İçin İran Tıbbi Vize Rehberi | Akay Travel',
+    metaDescription: 'Türkiye’den İran’da tedavi amacıyla seyahat etmeyi planlayanlar için genel vize bilgileri, başvuru ve takip sürecinde Akay Travel’ın idari rolü ve dikkat edilmesi gerekenler.',
+    date: '۱۴۰۵/۱۰/۰۹',
+    excerpt: 'Türkiye’den İran’a tedavi amacıyla seyahat etmeyi düşünenler için başvuru süreci, olası belgeler, resmi karar ve güvenli iletişim hakkında genel bilgiler.',
+    content: `## İran’a tedavi amacıyla seyahat ederken vize gerekir mi?
+İran’a giriş koşulları vatandaşlığa, pasaport türüne, seyahat amacına, kalış süresine ve başvuru tarihinde yürürlükte olan kurallara göre değişebilir. Bu nedenle Türkiye Cumhuriyeti vatandaşları için tek bir vize prosedürü olduğunu varsaymayın. Seyahat planlamadan önce kendi durumunuza ilişkin güncel koşulları resmi makamlardan doğrulayın.
+
+Seyahatin amacı İran’da sağlık hizmeti almaksa, bazı durumlarda T – Medical (tıbbi) başvuru kategorisi gündeme gelebilir. Yetkili bir İran sağlık kuruluşundan yazı veya teyit istenebilir. Hangi izin türünün ve belgelerin gerektiğine ilgili resmi makam karar verir.
+
+## Akay Travel başvuru sürecinde nasıl yardımcı olur?
+Akay Travel, sağlık turizmi lisansına sahip ve resmi sağlık turizmi sistemine üyedir. Başvuru sahibinin bilgisi ve onayıyla, tıbbi vize başvurusunun idari işlemlerini onun adına yürütmeye ve başvurunun durumunu takip etmeye yardımcı olur.
+
+İlk aşamada uygun idari yolun açıklanması, gerektiğinde yetkili sağlık kuruluşuyla koordinasyon, başvuru bilgilerinin hazırlanması, başvurunun iletilmesi ve ek bilgi taleplerinin takibi gibi konularda destek sağlanabilir. Giriş ve kalış koşulları netleştiğinde seyahat ve konaklama koordinasyonu ayrıca değerlendirilebilir.
+
+Resmi sağlık turizmi sistemi hakkında bilgi: https://ht.mcth.ir/
+
+Başvurunun iletilmesi veya takip edilmesi vize verme yetkisi anlamına gelmez. Vize verilmesi ya da reddedilmesi ve ülkeye giriş izni yalnızca yetkili resmi makamların kararındadır.
+
+## Genel başvuru aşamaları
+1. **Pasaport ve temel seyahat bilgilerinin incelenmesi:** Pasaportun düzenlendiği ülke, pasaport türü, mevcut ikamet, seyahat amacı ve başvuru yeri belirlenir.
+2. **Sağlık kuruluşuyla görüşme:** Tedavi düşünülüyorsa, yetkili sağlık kuruluşundan hizmet kapsamı, kabul koşulları ve olası takvim hakkında doğrudan bilgi alınmalıdır. Tanı ve tedavi planı doktorun ve sağlık kuruluşunun sorumluluğundadır.
+3. **Gerekli sağlık teyidinin alınması:** Seçilen başvuru yolunda isteniyorsa, İran’daki yetkili sağlık kuruluşundan yazı veya teyit alınır. Akay Travel bu aşamadaki idari koordinasyona yardımcı olabilir.
+4. **Başvurunun sunulması:** Güncel resmi talimatlara göre bilgiler hazırlanır. Başvuru sahibinin teyidinden sonra Akay Travel, başvurunun onun adına iletilmesi sürecini takip eder.
+5. **Başvurunun izlenmesi:** Resmi makam ek bilgi veya belge isteyebilir. Yanıt, bildirilen resmi yöntem ve süre içinde verilmelidir.
+6. **Seyahat hazırlığı:** Bilet veya iadesiz rezervasyon yapmadan önce izin durumunu, kalış süresini ve giriş koşullarını doğrulayın.
+
+## Hangi belgeler istenebilir?
+Belgeler başvuruya göre değişir. Olası belgeler şunları içerebilir:
+- Geçerli pasaport ve kimlik bilgileri;
+- Pasaportun kimlik sayfasına ilişkin görüntü veya bilgiler;
+- Başvuru formu ve iletişim bilgileri;
+- İstenen ölçülere uygun güncel fotoğraf;
+- Gerekirse İran’daki yetkili sağlık kuruluşundan yazı veya teyit;
+- Seyahat amacı ve planlanan kalış süresine ilişkin bilgiler;
+- Resmi makamın ayrıca talep ettiği belgeler.
+
+Bu liste genel bilgilendirme amaçlıdır; her başvuru sahibi için kesin ve aynı belge listesi değildir. Çeviri veya ek belge hazırlamadan önce kendi başvurunuz için geçerli resmi listeyi kontrol edin.
+
+## Ücretler ve işlem süresi
+Toplam maliyet; resmi harçları, idari hizmetleri, çeviri, sağlık hizmetleri, ulaşım ve konaklama giderlerini içerebilir. Güncel resmi harçları ve ödeme yöntemlerini ilgili kurumdan öğrenin. Akay Travel’ın hizmet bedeli de işlem başlamadan önce açıkça belirtilmelidir.
+
+Her başvuru için garanti edilebilecek tek bir işlem süresi yoktur. Süre; pasaport türüne, başvurunun yapıldığı yere, belgelerin eksiksiz olmasına, ek bilgi taleplerine ve resmi makamın değerlendirmesine bağlıdır. Hiçbir şirket vize verileceğini garanti edemez.
+
+## Hastaya eşlik edecek kişi
+Hasta bir yakını veya refakatçiyle seyahat edecekse, refakatçinin giriş ve izin koşulları ayrıca kontrol edilmelidir. Hastanın başvurusu veya izni, refakatçinin otomatik olarak aynı izne dahil olduğu anlamına gelmez. Her kişi için geçerli kuralları doğrulayın.
+
+## Kişisel ve tıbbi bilgilerin korunması
+İlk iletişimde pasaportun düzenlendiği ülkeyi, tercih ettiğiniz dili ve iletişim yönteminizi belirtmeniz yeterlidir. İlk mesajda veya herkese açık formlarda pasaport görüntüsü, tıbbi rapor, test sonucu ya da başka hassas bilgiler göndermeyin.
+
+Daha sonra sağlık kuruluşuyla koordinasyon için tıbbi belge gerekirse, önce neden gerekli olduğu, güvenli gönderim yöntemi ve verilerin nasıl kullanılacağı açıklanmalı ve başvuru sahibinin onayı alınmalıdır. Akay Travel idari başvuru ve seyahat koordinasyonu sağlar; tanı, tedavi kararı ve tıbbi sonuçlar doktorların ve yetkili sağlık kuruluşlarının sorumluluğundadır.
+
+## Sık sorulan sorular
+**Akay Travel tıbbi vize başvurusunu benim adıma iletebilir mi?**
+Evet. Akay Travel, mevcut prosedüre göre başvurunun başvuru sahibi adına iletilmesi ve durumunun takip edilmesi için idari destek sağlar. Vize kararı yetkili resmi makama aittir.
+
+**Her Türkiye Cumhuriyeti vatandaşı T – Medical vizesine mi başvurmalıdır?**
+Bu genelleme yapılamaz. Gerekli izin ve giriş koşulları pasaport türüne, seyahat amacına ve yürürlükteki kurallara göre değişebilir. Kendi durumunuzu resmi kaynaklardan doğrulayın.
+
+**Sağlık kuruluşunun yazısı vize onayını garanti eder mi?**
+Hayır. Bazı durumlarda başvurunun parçası olabilir ancak vize onayı veya düzenlenmesini garanti etmez.
+
+**Başvuru ne kadar sürede sonuçlanır?**
+Her dosya için aynı süre garanti edilemez. Süre, belgeler ve resmi makamın değerlendirmesine bağlıdır.
+
+**İlk WhatsApp mesajında tıbbi rapor göndermeli miyim?**
+Hayır. İlk iletişim için pasaportun düzenlendiği ülke, tercih edilen dil ve iletişim yöntemi yeterlidir. Daha sonra belge gerekirse güvenli gönderim talimatlarını alın.
+
+## İlk bilgilendirme talebinizi iletin
+Türkiye’den İran’a tedavi amacıyla seyahat için idari başvuru sürecini öğrenmek istiyorsanız pasaportun düzenlendiği ülkeyi, tercih ettiğiniz dili ve iletişim yönteminizi paylaşın. İlk mesajda hastalık ayrıntıları veya tıbbi rapor göndermeniz gerekmez.
+
+Resmi vize başvuru portalı: https://evisatraveller.mfa.ir/en/request/
+
+Bu içerik genel bilgilendirme amaçlıdır; kurallar değişebilir. Seyahat öncesinde güncel talimatları resmi makamlardan doğrulayın. Akay Travel başvurunun iletilmesi ve takibinde idari destek sağlar; vize verilmesini, sağlık kuruluşunun kabulünü veya tedavi sonucunu garanti etmez.`,
+    heroImage: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&q=80',
+    relatedTours: [],
+    relatedHotels: [],
+  },
+
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
