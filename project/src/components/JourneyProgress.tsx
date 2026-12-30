@@ -65,13 +65,32 @@ const copy: Record<Locale, Record<string, string[]>> = {
 };
 
 function getLocale(path: string): Locale {
-  if (path.includes('iraq-medical-visa-iran-arabic')) return 'ar';
-  if (path.includes('pakistan-medical-visa-iran-urdu')) return 'ur';
-  if (path.includes('turkiye-medical-visa-iran-turkish')) return 'tr';
-  if (path.includes('afghanistan-medical-visa-iran-dari')) return 'fa';
-  if (path.includes('azerbaijan-medical-visa-iran-azeri')) return 'az';
-  if (path.includes('armenia-medical-visa-iran-armenian')) return 'hy';
-  if (path.includes('georgia-medical-visa-iran-georgian')) return 'ka';
+  const normalized = path.toLowerCase();
+  // Localized article routes
+  if (normalized.includes('iraq-medical-visa-iran-arabic')) return 'ar';
+  if (normalized.includes('pakistan-medical-visa-iran-urdu')) return 'ur';
+  if (normalized.includes('turkiye-medical-visa-iran-turkish')) return 'tr';
+  if (normalized.includes('afghanistan-medical-visa-iran-dari')) return 'fa';
+  if (normalized.includes('azerbaijan-medical-visa-iran-azeri')) return 'az';
+  if (normalized.includes('armenia-medical-visa-iran-armenian')) return 'hy';
+  if (normalized.includes('georgia-medical-visa-iran-georgian')) return 'ka';
+
+  // Country landing pages must use the same language as their localized market.
+  if (normalized.startsWith('/medical-tourism/iraq')) return 'ar';
+  if (normalized.startsWith('/medical-tourism/pakistan')) return 'ur';
+  if (normalized.startsWith('/medical-tourism/turkey') || normalized.startsWith('/medical-tourism/turkiye')) return 'tr';
+  if (normalized.startsWith('/medical-tourism/azerbaijan')) return 'az';
+  if (normalized.startsWith('/medical-tourism/armenia')) return 'hy';
+  if (normalized.startsWith('/medical-tourism/georgia')) return 'ka';
+  if (normalized.startsWith('/medical-tourism/afghanistan')) return 'fa';
+
+  // Other language-specific route families.
+  if (normalized.startsWith('/ar/')) return 'ar';
+  if (normalized.startsWith('/ur/')) return 'ur';
+  if (normalized.startsWith('/tr/')) return 'tr';
+  if (normalized.startsWith('/az/')) return 'az';
+  if (normalized.startsWith('/hy/')) return 'hy';
+  if (normalized.startsWith('/ka/')) return 'ka';
   return 'fa';
 }
 
