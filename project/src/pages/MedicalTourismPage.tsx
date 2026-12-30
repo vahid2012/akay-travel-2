@@ -3,6 +3,7 @@ import { ArrowLeft, MessageCircle, Plane, ClipboardList, ShieldCheck, HeartHands
 import SeoHead from '@/components/SeoHead';
 import { site, waLink } from '@/data/site';
 import NotFoundPage from '@/pages/NotFoundPage';
+import JourneyProgress from '@/components/JourneyProgress';
 
 const markets = [
   { slug: 'iraq', name: 'عراق', en: 'Iraq', language: 'عربی', note: 'هماهنگی ارتباط به زبان عربی و پیگیری درخواست سفر درمانی به ایران.' },
@@ -120,6 +121,7 @@ export default function MedicalTourismPage() {
         <p className="text-xs text-white/60 mt-4">{t.disclaimer}</p>
       </div>
     </section>
+    <JourneyProgress />
     <section className="max-w-6xl mx-auto px-4 py-12 md:py-16" lang={isAz ? 'az' : 'fa'} dir={isAz ? 'ltr' : 'rtl'}>
       {market && <div className="mb-8"><Link to="/medical-tourism" className="inline-flex items-center gap-2 text-primary-700 text-sm font-semibold"><ArrowLeft size={16}/>{t.allCountries}</Link><h2 className="text-2xl font-bold mt-5">{t.servicesTitle}</h2><p className="text-gray-600 leading-8 mt-3">{t.servicesIntro}</p></div>}
       <div className="grid md:grid-cols-3 gap-5">
