@@ -20,7 +20,9 @@ export default function MedicalTourismPage() {
   if (country && !market) return <NotFoundPage />;
   const context = market ? 'هماهنگی سفر درمانی از ' + market.name + ' به ایران' : 'گردشگری سلامت و هماهنگی سفر درمانی به ایران';
   const title = context + ' | آکای تراول';
-  const description = 'آکای تراول به‌عنوان هماهنگ‌کننده سفر، درخواست متقاضیان را دریافت و در هماهنگی اولیه ارتباط با مراکز درمانی، سفر و اقامت در ایران کمک می‌کند.';
+  const description = market
+    ? `اطلاعات هماهنگی سفر درمانی متقاضیان ${market.name} به ایران؛ دریافت درخواست اولیه، ارتباط با مراکز درمانی مستقل و پیگیری سفر و اقامت. زبان ارتباطی: ${market.language}. آکای تراول ارائه‌دهنده درمان پزشکی نیست.`
+    : 'آشنایی با خدمات هماهنگی سفر درمانی به ایران برای متقاضیان بین‌المللی؛ دریافت درخواست، پیگیری ارتباط با مراکز درمانی مستقل و هماهنگی سفر و اقامت.';
 
   return <>
     <SeoHead title={title} description={description} canonical={site.url + '/medical-tourism' + (market ? '/' + market.slug : '')} jsonLd={{
