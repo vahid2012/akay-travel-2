@@ -194,11 +194,13 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'iraq-medical-visa-iran-arabic',
     title: 'دليل المرضى من العراق للتقديم على تأشيرة العلاج إلى إيران',
-    metaTitle: 'تأشيرة العلاج إلى إيران للمواطنين العراقيين | آكاي ترافل',
-    metaDescription: 'دليل عربي للمرضى من العراق حول خطوات طلب تأشيرة العلاج إلى إيران، دور آكاي ترافل في تقديم الطلب ومتابعته، والمستندات التي قد تُطلب.',
+    metaTitle: 'العلاج في إيران للعراقيين: التأشيرة الطبية وإجراءات السفر | آكاي ترافل',
+    metaDescription: 'دليل العلاج في إيران للعراقيين: شروط الدخول، التأشيرة العلاجية أو الطبية عند الحاجة، مستندات الطلب، السفر للعلاج في إيران ودور آكاي ترافل في المتابعة.',
     date: '۱۴۰۵/۱۰/۰۹',
     excerpt: 'معلومات أولية للمرضى العراقيين حول تنسيق رحلة العلاج إلى إيران، وتقديم طلب التأشيرة ومتابعته، مع توضيح حدود المسؤولية والخصوصية.',
     content: `## هل يحتاج المسافر من العراق إلى تأشيرة علاج؟
+### العلاج في إيران للعراقيين: التأشيرة والإجراءات
+إذا كنت تبحث عن «العلاج في إيران للعراقيين»، أو «فيزا علاجية إلى إيران»، أو «التأشيرة الطبية لإيران»، أو «السفر إلى إيران للعلاج»، فابدأ بالتحقق من شروط الدخول الخاصة بجوازك ومدة الإقامة. قد يخضع المواطن العراقي لقواعد إعفاء من التأشيرة في بعض الحالات؛ لذلك لا تفترض أن كل رحلة علاج تتطلب تأشيرة T، ولا تعتمد على مدة إقامة متداولة دون تأكيد رسمي. وعند الحاجة إلى مسار علاجي، قد تشمل الاستفسارات «تأشيرة T العلاجية»، «أوراق العلاج في إيران» و«مستشفى يستقبل مرضى عراقيين». 
 تختلف متطلبات الدخول إلى إيران بحسب الجنسية ونوع جواز السفر والغرض من الزيارة والأنظمة السارية وقت تقديم الطلب. لذلك لا ينبغي افتراض أن جميع المسافرين العراقيين يخضعون للإجراء نفسه أو يحتاجون إلى النوع ذاته من التأشيرات. قبل ترتيب السفر، يجب التحقق من المتطلبات الحالية من الجهات الرسمية المختصة.
 
 إذا كان الغرض من الرحلة تلقي خدمات علاجية، فقد يتطلب المسار المناسب تقديم طلب ضمن فئة التأشيرة الطبية (T – Medical) عبر القنوات الرسمية، مع مستندات أو موافقات من جهة علاجية مرخصة في إيران بحسب الحالة. التأكيد النهائي لنوع الإذن والمستندات المطلوبة يكون من الجهة الرسمية.
@@ -273,11 +275,13 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'pakistan-medical-visa-iran-urdu',
     title: 'پاکستانی مریضوں کے لیے ایران کے میڈیکل ویزا کی رہنمائی',
-    metaTitle: 'پاکستانی شہریوں کے لیے ایران کا میڈیکل ویزا | آکائے ٹریول',
-    metaDescription: 'پاکستان سے ایران علاج کے لیے سفر کرنے والوں کے لیے میڈیکل ویزا کی عمومی رہنمائی، درخواست جمع کرانے اور اس کی پیروی میں آکائے ٹریول کا کردار، ممکنہ دستاویزات اور اہم احتیاطیں۔',
+    metaTitle: 'ایران کا میڈیکل ویزا پاکستانی شہریوں کے لیے؛ علاج اور درخواست | آکائے ٹریول',
+    metaDescription: 'پاکستان سے ایران علاج کے لیے سفر، ایران کا میڈیکل ویزا، ممکنہ دستاویزات اور درخواست جمع کرانے و پیروی میں آکائے ٹریول کی انتظامی معاونت کی رہنمائی۔',
     date: '۱۴۰۵/۱۰/۰۹',
     excerpt: 'پاکستانی درخواست گزاروں کے لیے ایران میں علاج کی غرض سے سفر، ویزا درخواست کے مراحل، ممکنہ دستاویزات اور محفوظ طریقۂ رابطہ کے بارے میں ابتدائی معلومات۔',
     content: `## کیا پاکستانی شہریوں کو ایران کے لیے میڈیکل ویزا درکار ہے؟
+### پاکستان سے ایران علاج کے لیے سفر اور میڈیکل ویزا
+اگر آپ «ایران کا میڈیکل ویزا»، «پاکستانی شہریوں کے لیے ایران کا ویزا برائے علاج»، «ایران میں علاج»، «پاکستان سے ایران علاج کے لیے سفر» یا «ایران میڈیکل ویزا کے کاغذات» تلاش کر رہے ہیں تو یہ رہنما ابتدائی معلومات فراہم کرتا ہے۔ میڈیکل یا T ویزا کی ضرورت ہر پاسپورٹ اور موجودہ داخلہ قواعد کے مطابق الگ سے دیکھی جاتی ہے۔ ممکنہ سوالات میں «ایران کے علاج کا ویزا کیسے حاصل کریں»، «میڈیکل ویزا دستاویزات» اور «ایران میں ہسپتال میں داخلے کا خط» شامل ہیں؛ حتمی فہرست متعلقہ سرکاری ادارہ اور مجاز طبی مرکز طے کرتے ہیں۔ 
 ایران میں داخلے کے قواعد درخواست گزار کی شہریت، پاسپورٹ کی قسم، سفر کے مقصد، قیام کی مدت اور درخواست کے وقت نافذ ضوابط کے مطابق مختلف ہو سکتے ہیں۔ اس لیے ہر پاکستانی مسافر کے لیے ایک ہی طریقۂ کار فرض نہیں کرنا چاہیے۔ سفر کی منصوبہ بندی سے پہلے متعلقہ سرکاری ادارے سے اپنی صورتِ حال کے مطابق تازہ شرائط کی تصدیق کریں۔
 
 اگر سفر کا مقصد ایران میں علاج کروانا ہو تو بعض صورتوں میں میڈیکل ویزا (T – Medical) کے تحت درخواست دینا مناسب ہو سکتا ہے۔ اس راستے میں ایران کے کسی مجاز طبی مرکز کی تصدیق یا خط درکار ہو سکتا ہے۔ ویزا کی درست قسم اور مطلوبہ دستاویزات کا حتمی تعین متعلقہ سرکاری اتھارٹی کرتی ہے۔
@@ -359,11 +363,13 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'turkiye-medical-visa-iran-turkish',
     title: 'İran’da Tedavi İçin Türkiye’den Seyahat: Vize ve Başvuru Rehberi',
-    metaTitle: 'Türkiye Vatandaşları İçin İran Tıbbi Vize Rehberi | Akay Travel',
-    metaDescription: 'Türkiye’den İran’da tedavi amacıyla seyahat etmeyi planlayanlar için genel vize bilgileri, başvuru ve takip sürecinde Akay Travel’ın idari rolü ve dikkat edilmesi gerekenler.',
+    metaTitle: 'İran’da Tedavi: Türk Vatandaşları İçin Tıbbi Vize ve Başvuru | Akay Travel',
+    metaDescription: 'İran’da tedavi, İran tıbbi vize ve T vizesi, olası başvuru belgeleri ve Türkiye’den sağlık amacıyla seyahat sürecinde Akay Travel’ın idari desteği hakkında rehber.',
     date: '۱۴۰۵/۱۰/۰۹',
     excerpt: 'Türkiye’den İran’a tedavi amacıyla seyahat etmeyi düşünenler için başvuru süreci, olası belgeler, resmi karar ve güvenli iletişim hakkında genel bilgiler.',
     content: `## İran’a tedavi amacıyla seyahat ederken vize gerekir mi?
+### İran’da tedavi ve İran tıbbi vize başvurusu
+«İran’da tedavi», «İran tıbbi vize», «İran tedavi vizesi», «İran T vizesi» veya «Türkiye’den İran’a tedavi için gitmek» gibi aramalarla bilgi arıyorsanız, öncelikle pasaportunuza ve planlanan kalış süresine uygulanan güncel giriş kurallarını kontrol edin. Türk vatandaşları için vize muafiyeti uygulanabilen durumlar bulunduğundan, her tedavi seyahatinin T vizesi gerektirdiği varsayılmamalıdır. Daha uzun tedavi veya iyileşme süresi söz konusuysa, seyahatten önce resmi makamlardan uygun izin türünü doğrulayın. «İran sağlık turizmi», «tedavi için gerekli belgeler» ve «hastane kabul yazısı» da başvuru öncesinde yanıtlanması gereken konulardır. 
 İran’a giriş koşulları vatandaşlığa, pasaport türüne, seyahat amacına, kalış süresine ve başvuru tarihinde yürürlükte olan kurallara göre değişebilir. Bu nedenle Türkiye Cumhuriyeti vatandaşları için tek bir vize prosedürü olduğunu varsaymayın. Seyahat planlamadan önce kendi durumunuza ilişkin güncel koşulları resmi makamlardan doğrulayın.
 
 Seyahatin amacı İran’da sağlık hizmeti almaksa, bazı durumlarda T – Medical (tıbbi) başvuru kategorisi gündeme gelebilir. Yetkili bir İran sağlık kuruluşundan yazı veya teyit istenebilir. Hangi izin türünün ve belgelerin gerektiğine ilgili resmi makam karar verir.
@@ -518,11 +524,13 @@ Bu içerik genel bilgilendirme amaçlıdır; kurallar değişebilir. Seyahat ön
   {
     slug: 'azerbaijan-medical-visa-iran-azeri',
     title: 'Azərbaycandan İrana müalicə səfəri: viza və müraciət bələdçisi',
-    metaTitle: 'Azərbaycan vətəndaşları üçün İran tibbi viza bələdçisi | Akay Travel',
-    metaDescription: 'Azərbaycandan İranda tibbi xidmət almaq istəyənlər üçün ümumi viza məlumatı, mümkün sənədlər və Akay Travel-in müraciətin təqdim edilməsi və izlənməsində inzibati dəstəyi.',
+    metaTitle: 'İranda müalicə: Azərbaycan vətəndaşları üçün tibbi viza və müraciət | Akay Travel',
+    metaDescription: 'İranda müalicə, İran tibbi viza və T vizası, mümkün sənədlər, Azərbaycandan müalicə məqsədilə səfər və Akay Travel-in müraciətin izlənməsində inzibati dəstəyi.',
     date: '۱۴۰۵/۱۰/۰۹',
     excerpt: 'İranda tibbi xidmət almağı planlaşdırırsınızsa, səfərdən əvvəl giriş qaydalarını, mümkün sənədləri və müraciət prosesini öyrənin.',
     content: `## Azərbaycandan İrana müalicə məqsədilə səfər
+### İran tibbi viza və İranda müalicə üçün səfər
+«İran tibbi viza», «İrana müalicə üçün səfər», «İranda müalicə», «İran T vizası» və «İran tibbi turizm» barədə məlumat axtarırsınızsa, əvvəlcə Azərbaycan pasportu ilə qüvvədə olan vizasız giriş qaydalarını və icazə verilən qalma müddətini rəsmi mənbədən yoxlayın. Qısa səfərlərdə vizasız giriş qaydası tətbiq oluna bilər, lakin müalicə və bərpa müddəti uzandıqda uyğun icazə növünü ayrıca dəqiqləşdirmək vacibdir. «Tibbi viza üçün sənədlər» və «İran xəstəxanasından qəbul məktubu» kimi tələblər konkret müraciətə görə müəyyən edilir. 
 İrana giriş və viza tələbləri vətəndaşlığa, pasport növünə, səfərin məqsədinə, qalma müddətinə və müraciət tarixində qüvvədə olan qaydalara görə dəyişə bilər. Buna görə bütün Azərbaycan vətəndaşları üçün eyni viza prosedurunun tətbiq olunduğunu güman etmək olmaz. Səfər planlaşdırmazdan əvvəl öz vəziyyətinizi rəsmi mənbələrdən yoxlayın.
 
 Səfərin məqsədi İranda tibbi xidmət almaqdırsa, bəzi hallarda T – Medical (tibbi) müraciət kateqoriyası nəzərdən keçirilə bilər. Hansı icazənin və sənədlərin tələb olunduğunu səlahiyyətli rəsmi qurum müəyyən edir. Bəzi müraciətlərdə İrandakı səlahiyyətli tibb müəssisəsinin məktubu və ya təsdiqi tələb oluna bilər.
@@ -596,11 +604,13 @@ Bu məqalə ümumi məlumat xarakteri daşıyır. Qaydalar dəyişə bilər; sə
   {
     slug: 'armenia-medical-visa-iran-armenian',
     title: 'Իրանում բուժման նպատակով մեկնելը Հայաստանից․ վիզայի և դիմումի ուղեցույց',
-    metaTitle: 'Իրանի բժշկական վիզա Հայաստանի քաղաքացիների համար | Akay Travel',
-    metaDescription: 'Ընդհանուր ուղեցույց Հայաստանից Իրան բուժման նպատակով մեկնելու, մուտքի կանոնների, հնարավոր փաստաթղթերի և Akay Travel-ի վարչական աջակցության մասին։',
+    metaTitle: 'Իրանում բուժում․ Հայաստանի քաղաքացիների բժշկական վիզան և դիմումը | Akay Travel',
+    metaDescription: 'Իրանում բուժում, Իրանի բժշկական վիզա և T վիզա, հնարավոր փաստաթղթեր ու Հայաստանից բուժման նպատակով մեկնելու ընթացակարգի ուղեցույց։',
     date: '۱۴۰۵/۱۰/۰۹',
     excerpt: 'Իրանում բժշկական ծառայություններ ստանալու նպատակով մեկնելուց առաջ ծանոթացեք մուտքի պայմաններին, դիմումի ընթացքին և անհրաժեշտ տեղեկությունները ստուգելու քայլերին։',
     content: `## Բուժման նպատակով Հայաստանից Իրան մեկնելը
+### Իրանի բժշկական վիզա և բուժում Իրանում
+Եթե որոնում եք «Իրանի բժշկական վիզա», «բուժում Իրանում», «Իրան մեկնել բուժման նպատակով», «T բժշկական վիզա» կամ «Իրանի բժշկական վիզայի փաստաթղթեր», նախ ստուգեք Հայաստանի քաղաքացիների համար գործող մուտքի առանց վիզայի կանոնները և թույլատրելի մնալու ժամկետը։ Կարճատև այցի համար կարող է գործել առանց վիզայի մուտք, սակայն բուժման և վերականգնման ավելի երկար ժամանակահատվածի դեպքում անհրաժեշտ է նախապես ճշտել համապատասխան թույլտվությունը։ Բուժհաստատության ընդունման նամակի և այլ փաստաթղթերի անհրաժեշտությունը կախված է դիմումի կոնկրետ ընթացակարգից։ 
 Իրան մուտք գործելու և վիզայի պայմանները կարող են տարբեր լինել՝ կախված քաղաքացիությունից, անձնագրի տեսակից, ուղևորության նպատակից, գտնվելու տևողությունից և դիմելու պահին գործող կանոններից։ Ուստի չի կարելի ենթադրել, որ Հայաստանի բոլոր քաղաքացիների համար գործում է նույն ընթացակարգը։ Ճանապարհորդությունը պլանավորելուց առաջ ստուգեք ձեր անձնական իրավիճակին վերաբերող պաշտոնական պահանջները։
 
 Եթե ուղևորության նպատակը Իրանում բժշկական ծառայություններ ստանալն է, որոշ դեպքերում կարող է քննարկվել T – Medical բժշկական դիմումի կատեգորիան։ Պահանջվող թույլտվության տեսակը և փաստաթղթերը որոշում են իրավասու պետական մարմինները։ Որոշ դեպքերում կարող է պահանջվել Իրանի իրավասու բժշկական կենտրոնի նամակ կամ հաստատում։
@@ -674,11 +684,13 @@ Akay Travel-ը աջակցում է դիմումի վարչական ներկայ�
   {
     slug: 'georgia-medical-visa-iran-georgian',
     title: 'ირანში სამკურნალოდ გამგზავრება საქართველოდან: ვიზისა და განაცხადის გზამკვლევი',
-    metaTitle: 'ირანის სამედიცინო ვიზა საქართველოს მოქალაქეებისთვის | Akay Travel',
-    metaDescription: 'ზოგადი გზამკვლევი საქართველოდან ირანში სამკურნალოდ გამგზავრების, შესვლის წესების, შესაძლო დოკუმენტებისა და Akay Travel-ის ადმინისტრაციული დახმარების შესახებ.',
+    metaTitle: 'ირანში მკურნალობა: სამედიცინო ვიზა და განაცხადი საქართველოს მოქალაქეებისთვის | Akay Travel',
+    metaDescription: 'ირანში მკურნალობა, ირანის სამედიცინო ვიზა და T ვიზა, შესაძლო დოკუმენტები და საქართველოდან სამკურნალოდ გამგზავრების ადმინისტრაციული პროცესი.',
     date: '۱۴۰۵/۱۰/۰۹',
     excerpt: 'ირანში სამედიცინო მომსახურების მისაღებად გამგზავრებამდე გაეცანით შესვლის პირობებს, განაცხადის პროცესსა და ოფიციალური მოთხოვნების გადამოწმების გზებს.',
     content: `## საქართველოდან ირანში სამკურნალოდ გამგზავრება
+### ირანის სამედიცინო ვიზა და ირანში მკურნალობა
+თუ ეძებთ ინფორმაციას ფრაზებით «ირანის სამედიცინო ვიზა», «ირანში მკურნალობა», «ირანში სამკურნალოდ გამგზავრება», «T სამედიცინო ვიზა» ან «სამედიცინო ვიზის დოკუმენტები», პირველ რიგში გადაამოწმეთ საქართველოს მოქალაქეებისთვის მოქმედი უვიზო შესვლის წესი და ქვეყანაში ყოფნის ნებადართული ვადა. მოკლე ვიზიტისთვის შესაძლოა უვიზო რეჟიმი მოქმედებდეს, თუმცა მკურნალობისა და რეაბილიტაციის ხანგრძლივი გეგმის შემთხვევაში შესაბამისი ნებართვა წინასწარ უნდა დაზუსტდეს. კლინიკის მოწვევის ან მიღების წერილის საჭიროება კონკრეტულ განაცხადზეა დამოკიდებული. 
 ირანში შესვლისა და ვიზის მოთხოვნები შეიძლება განსხვავდებოდეს მოქალაქეობის, პასპორტის ტიპის, მგზავრობის მიზნის, ყოფნის ხანგრძლივობისა და განაცხადის შეტანის დროს მოქმედი წესების მიხედვით. ამიტომ არ უნდა ვივარაუდოთ, რომ საქართველოს ყველა მოქალაქისთვის ერთი და იგივე პროცედურა მოქმედებს. მგზავრობის დაგეგმვამდე გადაამოწმეთ თქვენი კონკრეტული შემთხვევის ოფიციალური მოთხოვნები.
 
 თუ მგზავრობის მიზანი ირანში სამედიცინო მომსახურების მიღებაა, ზოგიერთ შემთხვევაში შეიძლება განიხილებოდეს T – Medical სამედიცინო განაცხადის კატეგორია. საჭირო ნებართვის ტიპსა და დოკუმენტებს უფლებამოსილი სახელმწიფო ორგანო განსაზღვრავს. გარკვეულ შემთხვევებში შეიძლება საჭირო გახდეს ირანის უფლებამოსილი სამედიცინო დაწესებულების წერილი ან დადასტურება.
