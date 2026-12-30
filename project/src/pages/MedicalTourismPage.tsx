@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, MessageCircle, Plane, ClipboardList, ShieldCheck, HeartHandshake } from 'lucide-react';
 import SeoHead from '@/components/SeoHead';
 import { site, waLink } from '@/data/site';
+import NotFoundPage from '@/pages/NotFoundPage';
 
 const markets = [
   { slug: 'iraq', name: 'عراق', en: 'Iraq', language: 'عربی', note: 'هماهنگی ارتباط به زبان عربی و پیگیری درخواست سفر درمانی به ایران.' },
@@ -16,6 +17,7 @@ const markets = [
 export default function MedicalTourismPage() {
   const { country } = useParams<{ country?: string }>();
   const market = markets.find((item) => item.slug === country);
+  if (country && !market) return <NotFoundPage />;
   const context = market ? 'هماهنگی سفر درمانی از ' + market.name + ' به ایران' : 'گردشگری سلامت و هماهنگی سفر درمانی به ایران';
   const title = context + ' | آکای تراول';
   const description = 'آکای تراول به‌عنوان هماهنگ‌کننده سفر، درخواست متقاضیان را دریافت و در هماهنگی اولیه ارتباط با مراکز درمانی، سفر و اقامت در ایران کمک می‌کند.';
