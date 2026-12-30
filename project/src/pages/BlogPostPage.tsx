@@ -81,7 +81,27 @@ export default function BlogPostPage() {
 
         <article className="prose prose-sm max-w-none mb-8">
           <h1 className="text-2xl md:text-3xl font-bold text-gray-800 mb-4">{post.title}</h1>
-          <p className="text-gray-600 leading-relaxed whitespace-pre-line">{post.content}</p>
+          {post.content.split(/\n\n+/).map((block, index) => {
+            if (block.startsWith('## ')) {
+              return <h2 key={index} className="mt-8 mb-3 text-xl font-bold text-gray-800">{block.slice(3)}</h2>;
+            }
+            if (block.startsWith('- ')) {
+              return <ul key={index} className="my-4 list-disc space-y-2 pr-6 text-gray-600 leading-8">{block.split('\n').map((item) => <li key={item}>{item.replace(/^- /, '')}</li>)}</ul>;
+            }
+            return <p key={index} className="my-4 text-gray-600 leading-8 whitespace-pre-line">{block}</p>;
+          })}
+          {post.slug === 'iran-medical-visa-complete-guide' && (
+            <div className="mt-8 rounded-2xl border border-primary-100 bg-primary-50 p-6">
+              <h2 className="text-lg font-bold text-primary-900">شروع بررسی اولیه درخواست</h2>
+              <p className="mt-2 text-sm leading-7 text-gray-700">برای شروع، کشور مبدأ و زبان ترجیحی را اعلام کنید؛ در پیام نخست نیازی به ارسال مدارک پزشکی یا اطلاعات حساس نیست.</p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <Link to="/visa/iran-medical" className="rounded-xl border border-primary-700 px-4 py-2 text-sm font-semibold text-primary-800">راهنمای ویزای درمانی</Link>
+                <a href="https://ht.mcth.ir/" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-primary-700 px-4 py-2 text-sm font-semibold text-primary-800">سامانه گردشگری سلامت</a>
+                <a href="https://evisatraveller.mfa.ir/en/request/" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-primary-700 px-4 py-2 text-sm font-semibold text-primary-800">سامانه رسمی ویزا</a>
+                <a href={site.whatsapp + '?text=' + encodeURIComponent('سلام، برای بررسی اولیه درخواست ویزای درمانی ایران راهنمایی می‌خواهم.')} target="_blank" rel="nofollow noopener" className="rounded-xl bg-green-600 px-4 py-2 text-sm font-bold text-white">گفتگو در واتساپ</a>
+              </div>
+            </div>
+          )}
         </article>
 
         {/* Related Links */}
