@@ -22,26 +22,26 @@ const escapeHtml = (value) => String(value)
 
 function createHead(metadata) {
   const tags = [
-    `<title>${escapeHtml(metadata.title)}</title>`,
-    `<meta name="description" content="${escapeHtml(metadata.description)}" />`,
-    `<meta property="og:title" content="${escapeHtml(metadata.title)}" />`,
-    `<meta property="og:description" content="${escapeHtml(metadata.description)}" />`,
+    \`<title>\${escapeHtml(metadata.title)}</title>\`,
+    \`<meta name="description" content="\${escapeHtml(metadata.description)}" />\`,
+    \`<meta property="og:title" content="\${escapeHtml(metadata.title)}" />\`,
+    \`<meta property="og:description" content="\${escapeHtml(metadata.description)}" />\`,
     '<meta property="og:type" content="website" />',
     '<meta name="twitter:card" content="summary_large_image" />',
   ];
 
   if (metadata.canonical) {
-    tags.push(`<link rel="canonical" href="${escapeHtml(metadata.canonical)}" />`);
+    tags.push(\`<link rel="canonical" href="\${escapeHtml(metadata.canonical)}" />\`);
   }
   if (metadata.ogImage) {
-    tags.push(`<meta property="og:image" content="${escapeHtml(metadata.ogImage)}" />`);
+    tags.push(\`<meta property="og:image" content="\${escapeHtml(metadata.ogImage)}" />\`);
   }
   if (metadata.noIndex) {
     tags.push('<meta name="robots" content="noindex, nofollow" />');
   }
   if (metadata.jsonLd) {
     const json = JSON.stringify(metadata.jsonLd).replaceAll('<', '\\u003c');
-    tags.push(`<script id="page-jsonld" type="application/ld+json">${json}</script>`);
+    tags.push(\`<script id="page-jsonld" type="application/ld+json">\${json}</script>\`);
   }
   return tags.join('\n    ');
 }
@@ -53,7 +53,7 @@ try {
   ]);
 
   const sitemap = await readFile(join(outputDir, 'sitemap.xml'), 'utf8');
-  const paths = [...new Set([...sitemap.matchAll(/<loc>(.*?)<\\/loc>/g)].map((match) => new URL(match[1]).pathname))];
+  const paths = [...new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => new URL(match[1]).pathname))];
   if (paths.length === 0) throw new Error('No URLs found in dist/sitemap.xml');
 
   const template = await readFile(join(outputDir, 'index.html'), 'utf8');
@@ -67,23 +67,23 @@ try {
     );
     const markup = renderToString(app);
     if (!metadata?.title || !metadata?.description) {
-      throw new Error(`Missing SEO metadata for prerender path: ${path}`);
+      throw new Error(\`Missing SEO metadata for prerender path: \${path}\`);
     }
 
     const html = template
-      .replace(/<title data-default>[\\s\\S]*?<\\/title>/, '')
-      .replace(/<meta name="description"[^>]*\\/>/, '')
-      .replace('</head>', `    ${createHead(metadata)}\n  </head>`)
-      .replace('<div id="root"></div>', `<div id="root">${markup}</div>`);
+      .replace(/<title data-default>[\s\S]*?<\/title>/, '')
+      .replace(/<meta name="description"[^>]*\/>/, '')
+      .replace('</head>', \`    \${createHead(metadata)}\n  </head>\`)
+      .replace('<div id="root"></div>', \`<div id="root">\${markup}</div>\`);
 
     const outputPath = path === '/'
       ? join(outputDir, 'index.html')
-      : join(outputDir, path.replace(/^\\//, ''), 'index.html');
+      : join(outputDir, path.replace(/^\//, ''), 'index.html');
     await mkdir(dirname(outputPath), { recursive: true });
     await writeFile(outputPath, html, 'utf8');
   }
 
-  console.log(`Pre-rendered ${paths.length} routes from sitemap.xml`);
+  console.log(\`Pre-rendered \${paths.length} routes from sitemap.xml\`);
 } finally {
   await vite.close();
 }
