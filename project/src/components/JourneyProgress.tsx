@@ -132,10 +132,10 @@ export default function JourneyProgress() {
   const DirectionArrow = rtl ? ArrowLeft : ArrowRight;
 
   return (
-    <section dir={rtl ? 'rtl' : 'ltr'} aria-label={journey.title} className="relative isolate overflow-hidden border-b border-slate-200/70 bg-gradient-to-l from-slate-950 via-slate-900 to-slate-800 text-white shadow-sm">
+    <section dir={rtl ? 'rtl' : 'ltr'} aria-label={journey.title} className="sticky top-16 md:top-20 z-40 isolate mx-2 my-3 overflow-hidden rounded-2xl border border-teal-200/20 bg-gradient-to-l from-slate-950 via-slate-900 to-slate-800 text-white shadow-[0_14px_40px_rgba(2,6,23,0.28)] md:mx-auto md:max-w-7xl">
       <div className="pointer-events-none absolute -left-16 -top-24 h-48 w-48 rounded-full bg-teal-400/10 blur-3xl" />
       <div className="pointer-events-none absolute -right-12 -bottom-28 h-48 w-48 rounded-full bg-cyan-400/10 blur-3xl" />
-      <div className="relative mx-auto max-w-7xl px-4 py-6 sm:py-7">
+      <div className="relative mx-auto max-w-7xl px-4 py-3 sm:py-4">
         <div className="mb-4 flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-teal-300/25 bg-teal-300/10 text-teal-200 shadow-[0_0_24px_rgba(45,212,191,0.12)]">
