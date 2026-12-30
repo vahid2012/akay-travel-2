@@ -11,7 +11,9 @@ export default defineConfig({
     },
   },
   ssr: {
-    noExternal: ['react-router-dom', 'react-router'],
+    resolve: {
+      externalConditions: ['node', 'module-sync'],
+    },
   },
   optimizeDeps: {
     exclude: ['lucide-react'],
