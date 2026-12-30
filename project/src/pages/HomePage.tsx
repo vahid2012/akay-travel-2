@@ -6,6 +6,7 @@ import SectionTitle from '@/components/SectionTitle';
 import TourCard from '@/components/TourCard';
 import BlogCard from '@/components/BlogCard';
 import FaqAccordion from '@/components/FaqAccordion';
+import JourneyProgress from '@/components/JourneyProgress';
 import { site, waLink } from '@/data/site';
 import { tours } from '@/data/tours';
 import { seasonalTours } from '@/data/seasonal';
@@ -66,6 +67,7 @@ export default function HomePage() {
       </div>
       <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white/5 to-transparent"/>
     </section>
+    <JourneyProgress />
 
     <TrustBar />
 
