@@ -17,7 +17,7 @@ import BlogPostPage from '@/pages/BlogPostPage';
 import FaqPage from '@/pages/FaqPage';
 import MedicalTourismPage from '@/pages/MedicalTourismPage';
 import VisaPage from '@/pages/VisaPage';
-import IranMedicalVisaPage from '@/pages/IranMedicalVisaPage';
+import MedicalVisaLandingPage from '@/pages/MedicalVisaLandingPage';
 import NotFoundPage from '@/pages/NotFoundPage';
 
 function App() {
@@ -40,7 +40,9 @@ function App() {
           <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="/faq" element={<FaqPage />} />
           <Route path="/visa" element={<VisaPage />} />
-          <Route path="/visa/iran-medical" element={<IranMedicalVisaPage />} />
+          <Route path="/visa/iran-medical" element={<MedicalVisaLandingPage />} />
+          <Route path="/visa/iran-medical/:country" element={<MedicalVisaLandingPage />} />
+          <Route path="/visa/iran-medical/:topic" element={<MedicalVisaLandingPage />} />
           <Route path="/medical-tourism" element={<MedicalTourismPage />} />
           <Route path="/medical-tourism/:country" element={<MedicalTourismPage />} />
           <Route path="*" element={<NotFoundPage />} />
