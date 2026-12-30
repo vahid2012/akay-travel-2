@@ -15,6 +15,7 @@ import ContactPage from '@/pages/ContactPage';
 import BlogPage from '@/pages/BlogPage';
 import BlogPostPage from '@/pages/BlogPostPage';
 import FaqPage from '@/pages/FaqPage';
+import MedicalTourismPage from '@/pages/MedicalTourismPage';
 import NotFoundPage from '@/pages/NotFoundPage';
 
 function App() {
@@ -36,6 +37,8 @@ function App() {
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="/faq" element={<FaqPage />} />
+          <Route path="/medical-tourism" element={<MedicalTourismPage />} />
+          <Route path="/medical-tourism/:country" element={<MedicalTourismPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Layout>
