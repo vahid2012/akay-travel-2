@@ -56,12 +56,6 @@ export default function TourPage() {
       name: tour.title,
       description: tour.metaDescription,
       image: tour.heroImage,
-      offers: {
-        '@type': 'Offer',
-        price: tour.priceFrom,
-        priceCurrency: 'IRR',
-        availability: 'https://schema.org/InStock',
-      },
       provider: {
         '@type': 'TravelAgency',
         name: site.fullName,
