@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, MemoryRouter, Routes, Route } from 'react-router-dom';
+export { MemoryRouter };
 import Layout from '@/components/Layout';
 import HomePage from '@/pages/HomePage';
 import ToursPage from '@/pages/ToursPage';
