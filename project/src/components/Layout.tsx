@@ -129,7 +129,7 @@ export default function Layout({ children }: LayoutProps) {
                   <button type="button" aria-haspopup="true" className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${group.active ? 'text-primary-700 bg-primary-50' : 'text-gray-600 hover:text-primary-700 hover:bg-sand-50'}`}>
                     {group.label} ▾
                   </button>
-                  <div className={`absolute ${rtl ? "right-0" : "left-0"} top-full hidden group-hover:block group-focus-within:block w-64 max-h-[75vh] overflow-y-auto rounded-xl bg-white shadow-xl border border-sand-100 p-2">
+                  <div className={`absolute ${rtl ? "right-0" : "left-0"} top-full hidden group-hover:block group-focus-within:block w-64 max-h-[75vh] overflow-y-auto rounded-xl bg-white shadow-xl border border-sand-100 p-2`}>
                     {group.items.map((item) => (
                       <Link key={item.to} to={item.to} className={`block rounded-lg px-3 py-2 text-sm ${location.pathname === item.to ? 'text-primary-700 bg-primary-50' : 'text-gray-600 hover:bg-primary-50 hover:text-primary-700'}`}>
                         {item.label}
@@ -313,7 +313,7 @@ export default function Layout({ children }: LayoutProps) {
 
           {/* Bottom */}
           <div className="mt-8 pt-6 border-t border-gray-800 text-center text-xs text-gray-500">
-            <p>© ۱۴۰۴ {t(site.fullName)} — تمامی حقوق محفوظ است.</p>
+            <p>© {new Date().getFullYear()} {t(site.fullName)} — {t('تمامی حقوق محفوظ است.')}</p>
             <p className="mt-1">{t(site.license)}</p>
           </div>
         </div>
