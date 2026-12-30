@@ -436,7 +436,6 @@ Bu içerik genel bilgilendirme amaçlıdır; kurallar değişebilir. Seyahat ön
     relatedTours: [],
     relatedHotels: [],
   },
-,
 
   {
     slug: 'afghanistan-medical-visa-iran-dari',
