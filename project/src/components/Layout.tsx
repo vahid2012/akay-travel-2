@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Phone, MessageCircle, Menu, X, ShieldCheck } from 'lucide-react';
 import { site, waLink } from '@/data/site';
+import JourneyProgress from '@/components/JourneyProgress';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -162,6 +163,8 @@ export default function Layout({ children }: LayoutProps) {
           )}
         </div>
       </header>
+
+      <JourneyProgress />
 
       {/* Main */}
       <main className="flex-1">{children}</main>
