@@ -30,6 +30,7 @@ export const site = {
   navigation: [
     { label: 'خانه', to: '/' },
     { label: 'تورهای خارجی', to: '/tours' },
+    { label: 'گردشگری سلامت', to: '/medical-tourism' },
     { label: 'رزرو هتل', to: '/hotels' },
     { label: 'بلیط هواپیما', to: '/flights' },
     { label: 'تاکسی ارومیه به وان', to: '/taxi/urmia-van-airport' },
@@ -75,6 +76,7 @@ export const site = {
       { label: 'درباره آکای تراول', to: '/about' },
       { label: 'مجوز فعالیت', to: '/license' },
       { label: 'مقالات گردشگری', to: '/blog' },
+      { label: 'گردشگری سلامت', to: '/medical-tourism' },
       { label: 'سوالات متداول', to: '/faq' },
       { label: 'تماس با ما', to: '/contact' },
     ],
