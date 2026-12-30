@@ -1,6 +1,7 @@
 import { createServer } from 'vite';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
+import { MemoryRouter } from 'react-router-dom';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 
@@ -46,9 +47,8 @@ function createHead(metadata) {
 }
 
 try {
-  const [{ AppRoutes }, { MemoryRouter }, { SeoCollectorContext }] = await Promise.all([
+  const [{ AppRoutes }, { SeoCollectorContext }] = await Promise.all([
     vite.ssrLoadModule('/src/App.tsx'),
-    vite.ssrLoadModule('/node_modules/react-router-dom/dist/index.mjs').catch(() => vite.ssrLoadModule('/src/App.tsx').then(() => import('react-router-dom'))),
     vite.ssrLoadModule('/src/components/seo-context.ts'),
   ]);
 
@@ -73,7 +73,7 @@ try {
     const html = template
       .replace(/<title data-default>[\\s\\S]*?<\\/title>/, '')
       .replace(/<meta name="description"[^>]*\\/>/, '')
-      .replace('</head>', `    ${createHead(metadata)}\\n  </head>`)
+      .replace('</head>', `    ${createHead(metadata)}\n  </head>`)
       .replace('<div id="root"></div>', `<div id="root">${markup}</div>`);
 
     const outputPath = path === '/'
