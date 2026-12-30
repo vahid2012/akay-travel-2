@@ -41,8 +41,7 @@ function App() {
           <Route path="/faq" element={<FaqPage />} />
           <Route path="/visa" element={<VisaPage />} />
           <Route path="/visa/iran-medical" element={<MedicalVisaLandingPage />} />
-          <Route path="/visa/iran-medical/:country" element={<MedicalVisaLandingPage />} />
-          <Route path="/visa/iran-medical/:topic" element={<MedicalVisaLandingPage />} />
+          <Route path="/visa/iran-medical/:slug" element={<MedicalVisaLandingPage />} />
           <Route path="/medical-tourism" element={<MedicalTourismPage />} />
           <Route path="/medical-tourism/:country" element={<MedicalTourismPage />} />
           <Route path="*" element={<NotFoundPage />} />
