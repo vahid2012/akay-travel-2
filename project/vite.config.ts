@@ -10,6 +10,9 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  ssr: {
+    noExternal: ['react-router-dom', 'react-router'],
+  },
   optimizeDeps: {
     exclude: ['lucide-react'],
   },
