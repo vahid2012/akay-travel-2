@@ -214,77 +214,66 @@ export default function Layout({ children }: LayoutProps) {
       <main className="flex-1">{children}</main>
 
       {/* Footer */}
-      <footer className="bg-gray-950 text-gray-300">
-        <div className="max-w-7xl mx-auto px-4 py-8 md:py-9">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-7">
-            <div className="lg:col-span-1">
-              <Link to="/" className="inline-flex items-center gap-2 mb-3">
-                <div className="w-9 h-9 rounded-lg overflow-hidden bg-primary-700 ring-1 ring-white/10 flex-shrink-0">
-                  <img src="/favicon.svg?v=20261231" alt="Akay Travel" className="w-full h-full object-cover" />
-                </div>
-                <span className="font-bold text-white text-base">{site.name}</span>
+      <footer className="relative overflow-hidden bg-slate-950 text-slate-300">
+        <div className="pointer-events-none absolute -top-24 end-[-5rem] h-64 w-64 rounded-full bg-primary-700/20 blur-3xl" />
+        <div className="relative mx-auto max-w-7xl px-4 py-5 md:py-6">
+          <div className="flex flex-col gap-4 border-b border-white/10 pb-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex min-w-0 items-center gap-3">
+              <Link to="/" className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white/10 ring-1 ring-white/15">
+                <img src="/favicon.svg?v=20261231" alt="Akay Travel" className="h-full w-full object-cover" />
               </Link>
-              <p className="text-xs leading-6 text-gray-400">{t(site.slogan)}</p>
-              <p className="mt-2 text-[11px] leading-5 text-gray-500">{t(site.license)}</p>
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
-                <a href={`tel:${site.phone}`} className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
-                  <Phone size={14} className="text-accent-400" />{site.phone}
-                </a>
-                <a href={waLink(t('خدمات آکای تراول'))} target="_blank" rel="nofollow noopener" className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
-                  <MessageCircle size={14} className="text-green-400" />{t('واتساپ')}
-                </a>
+              <div className="min-w-0">
+                <Link to="/" className="block text-base font-bold tracking-tight text-white">{site.name}</Link>
+                <p className="mt-0.5 text-[11px] text-slate-400">{t(site.slogan)} <span className="mx-1 text-slate-600">·</span>{t(site.license)}</p>
               </div>
             </div>
-
-            <div>
-              <h4 className="mb-3 text-xs font-bold text-white">{t('تورهای محبوب')}</h4>
-              <ul className="space-y-2">
-                {site.footerLinks.tours.map((link) => (
-                  <li key={link.to}>
-                    <Link to={link.to} className="text-xs text-gray-400 hover:text-white transition-colors">{t(link.label)}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="mb-3 text-xs font-bold text-white">{t('هتل‌ها')}</h4>
-              <ul className="space-y-2">
-                {site.footerLinks.hotels.map((link) => (
-                  <li key={link.to}>
-                    <Link to={link.to} className="text-xs text-gray-400 hover:text-white transition-colors">{t(link.label)}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="mb-3 text-xs font-bold text-white">{t('شرکت')}</h4>
-              <ul className="space-y-2">
-                {[...site.footerLinks.company, ...site.footerLinks.services].map((link) => (
-                  <li key={link.to}>
-                    <Link to={link.to} className="text-xs text-gray-400 hover:text-white transition-colors">{t(link.label)}</Link>
-                  </li>
-                ))}
-              </ul>
+            <div className="flex shrink-0 items-center gap-2">
+              <a href={`tel:${site.phone}`} className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-3 py-2 text-xs font-semibold text-white transition hover:border-white/30 hover:bg-white/5">
+                <Phone size={14} className="text-primary-300" />{site.phone}
+              </a>
+              <a href={waLink(t('خدمات آکای تراول'))} target="_blank" rel="nofollow noopener" className="inline-flex items-center gap-2 rounded-xl bg-green-600 px-3 py-2 text-xs font-semibold text-white shadow-lg shadow-green-950/20 transition hover:bg-green-500">
+                <MessageCircle size={14} />{t('واتساپ')}
+              </a>
             </div>
           </div>
 
-          {site.sisterSites.length > 0 && (
-            <div className="mt-6 border-t border-white/10 pt-5">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="me-1 text-[11px] font-semibold text-gray-500">{t('همکاران ما')}</span>
-                {site.sisterSites.map((s) => (
-                  <a key={s.url} href={s.url} target="_blank" rel="noopener" className="rounded-md bg-white/5 px-2.5 py-1 text-[11px] text-gray-400 hover:bg-white/10 hover:text-white transition-colors">
-                    {t(s.name)}
-                  </a>
-                ))}
+          <nav aria-label="Footer" className="grid grid-cols-1 gap-2 py-3 sm:grid-cols-3 sm:gap-3">
+            <details className="group rounded-xl border border-white/10 bg-white/[0.035] px-3 py-2">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-xs font-semibold text-white [&::-webkit-details-marker]:hidden">
+                <span>{t('تورهای محبوب')}</span><span className="text-slate-500 transition group-open:rotate-180">⌄</span>
+              </summary>
+              <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1.5 border-t border-white/10 pt-2">
+                {site.footerLinks.tours.map((link) => <Link key={link.to} to={link.to} className="text-[11px] text-slate-400 transition hover:text-white">{t(link.label)}</Link>)}
               </div>
+            </details>
+            <details className="group rounded-xl border border-white/10 bg-white/[0.035] px-3 py-2">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-xs font-semibold text-white [&::-webkit-details-marker]:hidden">
+                <span>{t('هتل‌ها')}</span><span className="text-slate-500 transition group-open:rotate-180">⌄</span>
+              </summary>
+              <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1.5 border-t border-white/10 pt-2">
+                {site.footerLinks.hotels.map((link) => <Link key={link.to} to={link.to} className="text-[11px] text-slate-400 transition hover:text-white">{t(link.label)}</Link>)}
+              </div>
+            </details>
+            <details className="group rounded-xl border border-white/10 bg-white/[0.035] px-3 py-2">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-xs font-semibold text-white [&::-webkit-details-marker]:hidden">
+                <span>{t('شرکت')} و خدمات</span><span className="text-slate-500 transition group-open:rotate-180">⌄</span>
+              </summary>
+              <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1.5 border-t border-white/10 pt-2">
+                {[...site.footerLinks.company, ...site.footerLinks.services].map((link) => <Link key={link.to} to={link.to} className="text-[11px] text-slate-400 transition hover:text-white">{t(link.label)}</Link>)}
+              </div>
+            </details>
+          </nav>
+
+          {site.sisterSites.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2 border-t border-white/10 pt-3">
+              <span className="text-[10px] font-semibold text-slate-500">{t('همکاران ما')}</span>
+              {site.sisterSites.map((s) => <a key={s.url} href={s.url} target="_blank" rel="noopener" className="text-[10px] text-slate-400 transition hover:text-white">{t(s.name)}</a>)}
             </div>
           )}
 
-          <div className="mt-5 border-t border-white/10 pt-4 text-center text-[11px] text-gray-500">
-            © {new Date().getFullYear()} {t(site.fullName)} — {t('تمامی حقوق محفوظ است.')}
+          <div className="flex flex-col gap-1 border-t border-white/10 pt-3 text-[10px] text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+            <span>© {new Date().getFullYear()} {t(site.fullName)} — {t('تمامی حقوق محفوظ است.')}</span>
+            <Link to="/contact" className="font-medium text-slate-400 transition hover:text-white">{t('تماس با ما')} ←</Link>
           </div>
         </div>
       </footer>
