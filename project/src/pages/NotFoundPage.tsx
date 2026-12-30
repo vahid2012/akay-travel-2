@@ -8,6 +8,7 @@ export default function NotFoundPage() {
       <SeoHead
         title="صفحه یافت نشد | آکای تراول"
         description="صفحه مورد نظر یافت نشد. به صفحه اصلی آکای تراول بازگردید."
+        noIndex
       />
       <div className="min-h-[60vh] flex items-center justify-center px-4">
         <div className="text-center">
