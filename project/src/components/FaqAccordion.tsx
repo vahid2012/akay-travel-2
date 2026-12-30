@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import type { TourFaq, HotelFaq } from '@/data/hotels';
+import type { HotelFaq } from '@/data/hotels';
+import type { TourFaq } from '@/data/tours';
 
 interface FaqAccordionProps {
   faqs: TourFaq[] | HotelFaq[];

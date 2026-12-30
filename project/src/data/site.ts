@@ -1,4 +1,9 @@
 
+interface SisterSite {
+  name: string;
+  url: string;
+}
+
 export const site = {
   name: 'آکای تراول',
   fullName: 'آژانس مسافرتی آکای تراول',
@@ -25,11 +30,13 @@ export const site = {
     'https://t.me/akaytravel',
   ],
 
-  sisterSites: [],
+  sisterSites: [] as SisterSite[],
 
   navigation: [
     { label: 'خانه', to: '/' },
     { label: 'تورهای خارجی', to: '/tours' },
+    { label: 'ویزا و ویزای درمانی ایران', to: '/visa' },
+    { label: 'گردشگری سلامت', to: '/medical-tourism' },
     { label: 'رزرو هتل', to: '/hotels' },
     { label: 'بلیط هواپیما', to: '/flights' },
     { label: 'تاکسی ارومیه به وان', to: '/taxi/urmia-van-airport' },
@@ -75,6 +82,19 @@ export const site = {
       { label: 'درباره آکای تراول', to: '/about' },
       { label: 'مجوز فعالیت', to: '/license' },
       { label: 'مقالات گردشگری', to: '/blog' },
+      { label: 'گردشگری سلامت', to: '/medical-tourism' },
+      { label: 'راهنمای ویزا و ویزای درمانی ایران', to: '/visa' },
+      { label: 'ویزای درمانی ایران (نوع T)', to: '/visa/iran-medical' },
+      { label: 'ویزای درمانی عراق', to: '/visa/iran-medical/iraq' },
+      { label: 'ویزای درمانی افغانستان', to: '/visa/iran-medical/afghanistan' },
+      { label: 'ویزای درمانی پاکستان', to: '/visa/iran-medical/pakistan' },
+      { label: 'ویزای درمانی آذربایجان', to: '/visa/iran-medical/azerbaijan' },
+      { label: 'ویزای درمانی ترکیه', to: '/visa/iran-medical/turkey' },
+      { label: 'ویزای درمانی ارمنستان', to: '/visa/iran-medical/armenia' },
+      { label: 'ویزای درمانی گرجستان', to: '/visa/iran-medical/georgia' },
+      { label: 'مدارک ویزای درمانی', to: '/visa/iran-medical/documents' },
+      { label: 'هزینه ویزای درمانی', to: '/visa/iran-medical/cost' },
+      { label: 'ویزای همراه بیمار', to: '/visa/iran-medical/companion' },
       { label: 'سوالات متداول', to: '/faq' },
       { label: 'تماس با ما', to: '/contact' },
     ],
