@@ -32,12 +32,12 @@ export default function IranMedicalVisaPage() {
       <div className="max-w-6xl mx-auto px-4 py-14 md:py-20">
         <p className="text-accent-300 font-semibold text-sm mb-3">AKAY TRAVEL · IRAN MEDICAL VISA</p>
         <h1 className="text-3xl md:text-5xl font-extrabold leading-tight max-w-4xl">ویزای درمانی ایران؛ راهنمای ویزای نوع T برای بیماران خارجی</h1>
-        <p className="mt-5 max-w-3xl text-white/80 leading-8">اگر برای دریافت خدمات درمانی قصد سفر به ایران را دارید، پیش از خرید بلیت باید مسیر پذیرش مرکز درمانی و شرایط ورود متناسب با گذرنامه خود را بررسی کنید. آکای تراول در نقش هماهنگ‌کننده سفر، مسیر ارتباط و برنامه‌ریزی سفر را پیگیری می‌کند.</p>
+        <p className="mt-5 max-w-3xl text-white/80 leading-8">اگر برای دریافت خدمات درمانی قصد سفر به ایران را دارید، پیش از خرید بلیت باید مسیر پذیرش مرکز درمانی و شرایط ورود متناسب با گذرنامه خود را بررسی کنید. آکای تراول با مجوز گردشگری سلامت، عضویت در سامانه مربوط و کد صادرشده از وزارت امور خارجه ایران، امور مربوط به درخواست و پیگیری ویزای درمانی را از طرف متقاضی انجام می‌دهد و هماهنگی سفر و اقامت را نیز پیگیری می‌کند.</p>
         <div className="flex flex-wrap gap-3 mt-8">
           <a href={waLink('راهنمای ویزای درمانی ایران نوع T')} target="_blank" rel="nofollow noopener" className="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 px-5 py-3 rounded-xl font-bold"><MessageCircle size={19}/> بررسی اولیه درخواست</a>
           <a href="https://evisatraveller.mfa.ir/en/request/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-white/40 px-5 py-3 rounded-xl font-semibold">سامانه رسمی درخواست ویزا <ArrowLeft size={16}/></a>
         </div>
-        <p className="text-xs text-white/60 mt-4">آکای تراول مرجع صدور ویزا یا مرکز درمانی نیست و صدور ویزا یا پذیرش پزشکی را تضمین نمی‌کند.</p>
+        <p className="text-xs text-white/60 mt-4">آکای تراول درخواست ویزای درمانی را از طرف متقاضی ثبت و پیگیری می‌کند؛ تصمیم نهایی صدور ویزا با مراجع رسمی وزارت امور خارجه است و صدور ویزا یا پذیرش پزشکی تضمین نمی‌شود.</p>
       </div>
     </section>
     <section className="max-w-6xl mx-auto px-4 py-12 md:py-16">
@@ -86,7 +86,7 @@ export default function IranMedicalVisaPage() {
       <div className="mt-14 rounded-2xl bg-primary-800 text-white p-7 md:p-10">
         <div className="flex items-center gap-3"><ShieldCheck size={28}/><h2 className="text-2xl font-bold">حریم خصوصی و ایمنی مدارک پزشکی</h2></div>
         <p className="text-white/80 leading-8 mt-4">برای پرسش اولیه، نام، کشور مبدأ و راه تماس کافی است. لطفاً مدارک پزشکی، گذرنامه یا اطلاعات حساس را در پیام عمومی یا کانال ناامن ارسال نکنید. ارسال این مدارک باید فقط پس از توضیح هدف، رضایت شما و فراهم شدن مسیر امن انجام شود.</p>
-        <p className="text-white/70 text-sm leading-7 mt-3">آکای تراول هماهنگ‌کننده سفر است؛ تشخیص، انتخاب روش درمان، هزینه درمان و نتیجه پزشکی بر عهده پزشک و مرکز درمانی مستقل است.</p>
+        <p className="text-white/70 text-sm leading-7 mt-3">آکای تراول دارای مجوز گردشگری سلامت و عضو سامانه مربوط است و امور درخواست و پیگیری ویزای درمانی را انجام می‌دهد. تشخیص، انتخاب روش درمان، هزینه درمان و نتیجه پزشکی بر عهده پزشک و مرکز درمانی مستقل است.</p>
         <a href={waLink('هماهنگی سفر و راهنمای ویزای درمانی ایران')} target="_blank" rel="nofollow noopener" className="inline-flex items-center gap-2 mt-6 bg-green-500 hover:bg-green-600 px-5 py-3 rounded-xl font-bold"><MessageCircle size={18}/> گفتگو با هماهنگ‌کننده سفر</a>
       </div>
       <div className="mt-10 flex flex-wrap gap-4 text-sm"><Link to="/visa" className="text-primary-700 font-semibold underline">مرور راهنمای خدمات ویزا</Link><Link to="/medical-tourism" className="text-primary-700 font-semibold underline">گردشگری سلامت آکای تراول</Link></div>
