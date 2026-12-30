@@ -1,4 +1,9 @@
 
+interface SisterSite {
+  name: string;
+  url: string;
+}
+
 export const site = {
   name: 'آکای تراول',
   fullName: 'آژانس مسافرتی آکای تراول',
@@ -25,7 +30,7 @@ export const site = {
     'https://t.me/akaytravel',
   ],
 
-  sisterSites: [],
+  sisterSites: [] as SisterSite[],
 
   navigation: [
     { label: 'خانه', to: '/' },
