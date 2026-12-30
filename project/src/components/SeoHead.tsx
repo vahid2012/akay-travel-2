@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { useContext, useEffect } from 'react';
+import { SeoCollectorContext } from './seo-context';
 
 interface SeoHeadProps {
   title: string;
@@ -43,14 +44,13 @@ function setOrCreateJsonLd(id: string, data: object | object[]) {
   document.head.appendChild(script);
 }
 
-export default function SeoHead({
-  title,
-  description,
-  canonical,
-  ogImage,
-  jsonLd,
-  noIndex = false,
-}: SeoHeadProps) {
+export default function SeoHead(props: SeoHeadProps) {
+  const { title, description, canonical, ogImage, jsonLd, noIndex = false } = props;
+  const collectSeo = useContext(SeoCollectorContext);
+
+  // During build-time rendering, collect route metadata without touching the DOM.
+  if (collectSeo) collectSeo(props);
+
   useEffect(() => {
     document.title = title;
     setOrCreateMeta('name', 'description', description);
