@@ -239,7 +239,7 @@ export default function Layout({ children }: LayoutProps) {
                   className="flex items-center gap-2 hover:text-white"
                 >
                   <MessageCircle size={16} className="text-green-400" />
-                  واتساپ
+                  {t('واتساپ')}
                 </a>
               </div>
             </div>
@@ -327,7 +327,7 @@ export default function Layout({ children }: LayoutProps) {
           className="flex-1 flex items-center justify-center gap-2 bg-primary-700 text-white font-semibold py-3 rounded-xl shadow-lg"
         >
           <Phone size={18} />
-          تماس
+          {t('تماس')}
         </a>
         <a
           href={waLink(t('خدمات آکای تراول'))}
@@ -336,7 +336,7 @@ export default function Layout({ children }: LayoutProps) {
           className="flex-1 flex items-center justify-center gap-2 bg-green-500 text-white font-semibold py-3 rounded-xl shadow-lg"
         >
           <MessageCircle size={18} />
-          واتساپ
+          {t('واتساپ')}
         </a>
       </div>
     </div>
