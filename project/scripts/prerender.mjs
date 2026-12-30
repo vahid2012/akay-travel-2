@@ -1,8 +1,6 @@
 import { createServer } from 'vite';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
-import routerDom from 'react-router-dom';
-const { MemoryRouter } = routerDom;
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 
@@ -48,7 +46,7 @@ function createHead(metadata) {
 }
 
 try {
-  const [{ AppRoutes }, { SeoCollectorContext }] = await Promise.all([
+  const [{ AppRoutes, MemoryRouter }, { SeoCollectorContext }] = await Promise.all([
     vite.ssrLoadModule('/src/App.tsx'),
     vite.ssrLoadModule('/src/components/seo-context.ts'),
   ]);
