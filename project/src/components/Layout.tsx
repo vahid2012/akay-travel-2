@@ -56,6 +56,7 @@ export default function Layout({ children }: LayoutProps) {
                   { label: 'باتومی', to: '/tours/batumi' }, { label: 'تفلیس', to: '/tours/tbilisi' },
                   { label: 'باکو', to: '/tours/baku' }, { label: 'اربیل', to: '/tours/erbil' },
                   { label: 'عمان', to: '/tours/oman' }, { label: 'تورهای نوروز و مناسبتی', to: '/tours/nowruz' },
+                  { label: 'کریسمس و سال نو', to: '/tours/christmas-newyear' }, { label: 'هالووین', to: '/tours/halloween' },
                 ]},
                 { label: 'ویزا و سلامت', active: location.pathname.startsWith('/visa') || location.pathname.startsWith('/medical-tourism'), items: [
                   { label: 'راهنمای ویزا', to: '/visa' }, { label: 'ویزای درمانی ایران', to: '/visa/iran-medical' },
