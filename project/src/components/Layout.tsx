@@ -59,6 +59,34 @@ export default function Layout({ children }: LayoutProps) {
                   {item.label}
                 </Link>
               ))}
+              <div className="relative group">
+                <button type="button" className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  location.pathname.startsWith('/visa/iran-medical')
+                    ? 'text-primary-700 bg-primary-50'
+                    : 'text-gray-600 hover:text-primary-700 hover:bg-sand-50'
+                }`} aria-haspopup="true">
+                  راهنمای ویزای درمانی ▾
+                </button>
+                <div className="absolute right-0 top-full hidden group-hover:block group-focus-within:block w-60 rounded-xl bg-white shadow-xl border border-sand-100 p-2">
+                  {[
+                    { label: 'ویزای درمانی ایران (نوع T)', to: '/visa/iran-medical' },
+                    { label: 'ویزای درمانی عراق', to: '/visa/iran-medical/iraq' },
+                    { label: 'ویزای درمانی افغانستان', to: '/visa/iran-medical/afghanistan' },
+                    { label: 'ویزای درمانی پاکستان', to: '/visa/iran-medical/pakistan' },
+                    { label: 'ویزای درمانی آذربایجان', to: '/visa/iran-medical/azerbaijan' },
+                    { label: 'ویزای درمانی ترکیه', to: '/visa/iran-medical/turkey' },
+                    { label: 'ویزای درمانی ارمنستان', to: '/visa/iran-medical/armenia' },
+                    { label: 'ویزای درمانی گرجستان', to: '/visa/iran-medical/georgia' },
+                    { label: 'مدارک لازم', to: '/visa/iran-medical/documents' },
+                    { label: 'هزینه ویزای درمانی', to: '/visa/iran-medical/cost' },
+                    { label: 'ویزای همراه بیمار', to: '/visa/iran-medical/companion' },
+                  ].map((item) => (
+                    <Link key={item.to} to={item.to} className="block rounded-lg px-3 py-2 text-sm text-gray-600 hover:bg-primary-50 hover:text-primary-700">
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
             </nav>
 
             {/* Right actions */}
@@ -103,6 +131,25 @@ export default function Layout({ children }: LayoutProps) {
                         : 'text-gray-600 hover:bg-sand-50'
                     }`}
                   >
+                    {item.label}
+                  </Link>
+                ))}
+                {[
+                  { label: 'ویزای درمانی ایران (نوع T)', to: '/visa/iran-medical' },
+                  { label: 'ویزای درمانی عراق', to: '/visa/iran-medical/iraq' },
+                  { label: 'ویزای درمانی افغانستان', to: '/visa/iran-medical/afghanistan' },
+                  { label: 'ویزای درمانی پاکستان', to: '/visa/iran-medical/pakistan' },
+                  { label: 'ویزای درمانی آذربایجان', to: '/visa/iran-medical/azerbaijan' },
+                  { label: 'ویزای درمانی ترکیه', to: '/visa/iran-medical/turkey' },
+                  { label: 'ویزای درمانی ارمنستان', to: '/visa/iran-medical/armenia' },
+                  { label: 'ویزای درمانی گرجستان', to: '/visa/iran-medical/georgia' },
+                  { label: 'مدارک لازم', to: '/visa/iran-medical/documents' },
+                  { label: 'هزینه ویزای درمانی', to: '/visa/iran-medical/cost' },
+                  { label: 'ویزای همراه بیمار', to: '/visa/iran-medical/companion' },
+                ].map((item) => (
+                  <Link key={item.to} to={item.to} className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    location.pathname === item.to ? 'text-primary-700 bg-primary-50' : 'text-gray-600 hover:bg-sand-50'
+                  }`}>
                     {item.label}
                   </Link>
                 ))}
