@@ -6,6 +6,7 @@ interface SeoHeadProps {
   canonical?: string;
   ogImage?: string;
   jsonLd?: object | object[];
+  noIndex?: boolean;
 }
 
 function setOrCreateMeta(attr: 'name' | 'property', key: string, content: string) {
@@ -28,6 +29,10 @@ function setOrCreateLink(rel: string, href: string) {
   el.setAttribute('href', href);
 }
 
+function removeMeta(attr: 'name' | 'property', key: string) {
+  document.head.querySelector(`meta[${attr}="${key}"]`)?.remove();
+}
+
 function setOrCreateJsonLd(id: string, data: object | object[]) {
   const existing = document.getElementById(id);
   if (existing) existing.remove();
@@ -44,6 +49,7 @@ export default function SeoHead({
   canonical,
   ogImage,
   jsonLd,
+  noIndex = false,
 }: SeoHeadProps) {
   useEffect(() => {
     document.title = title;
@@ -51,11 +57,22 @@ export default function SeoHead({
     setOrCreateMeta('property', 'og:title', title);
     setOrCreateMeta('property', 'og:description', description);
     setOrCreateMeta('property', 'og:type', 'website');
-    if (ogImage) setOrCreateMeta('property', 'og:image', ogImage);
+    if (ogImage) {
+      setOrCreateMeta('property', 'og:image', ogImage);
+    } else {
+      removeMeta('property', 'og:image');
+    }
 
-    const canonicalUrl = canonical;
-    if (canonicalUrl) {
-      setOrCreateLink('canonical', canonicalUrl);
+    if (canonical) {
+      setOrCreateLink('canonical', canonical);
+    } else {
+      document.head.querySelector('link[rel="canonical"]')?.remove();
+    }
+
+    if (noIndex) {
+      setOrCreateMeta('name', 'robots', 'noindex, nofollow');
+    } else {
+      removeMeta('name', 'robots');
     }
 
     if (jsonLd) {
@@ -69,7 +86,7 @@ export default function SeoHead({
       const existing = document.getElementById('page-jsonld');
       if (existing) existing.remove();
     };
-  }, [title, description, canonical, ogImage, jsonLd]);
+  }, [title, description, canonical, ogImage, jsonLd, noIndex]);
 
   return null;
 }
