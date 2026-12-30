@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
+import JourneyProgress from '@/components/JourneyProgress';
 
 interface HeroProps {
   title: string;
@@ -42,5 +43,6 @@ export default function Hero({ title, subtitle, image, primaryCta, secondaryCta 
         )}
       </div>
     </section>
+    <JourneyProgress />
   );
 }
