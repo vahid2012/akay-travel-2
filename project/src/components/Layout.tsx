@@ -46,45 +46,57 @@ export default function Layout({ children }: LayoutProps) {
 
             {/* Desktop Nav */}
             <nav className="hidden lg:flex items-center gap-1">
-              {site.navigation.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    location.pathname === item.to
-                      ? 'text-primary-700 bg-primary-50'
-                      : 'text-gray-600 hover:text-primary-700 hover:bg-sand-50'
-                  }`}
-                >
-                  {item.label}
-                </Link>
+              <Link to="/" className={`px-3 py-2 rounded-lg text-sm font-medium ${location.pathname === '/' ? 'text-primary-700 bg-primary-50' : 'text-gray-600 hover:text-primary-700 hover:bg-sand-50'}`}>خانه</Link>
+              {[
+                { label: 'تورهای خارجی', active: location.pathname.startsWith('/tours'), items: [
+                  { label: 'همه تورها', to: '/tours' },
+                  { label: 'ایروان', to: '/tours/yerevan' }, { label: 'وان', to: '/tours/van' },
+                  { label: 'استانبول', to: '/tours/istanbul' }, { label: 'دبی', to: '/tours/dubai' },
+                  { label: 'روسیه', to: '/tours/russia' }, { label: 'ترابزون', to: '/tours/trabzon' },
+                  { label: 'باتومی', to: '/tours/batumi' }, { label: 'تفلیس', to: '/tours/tbilisi' },
+                  { label: 'باکو', to: '/tours/baku' }, { label: 'اربیل', to: '/tours/erbil' },
+                  { label: 'عمان', to: '/tours/oman' }, { label: 'تورهای نوروز و مناسبتی', to: '/tours/nowruz' },
+                  { label: 'کریسمس و سال نو', to: '/tours/christmas-newyear' }, { label: 'هالووین', to: '/tours/halloween' },
+                ]},
+                { label: 'ویزا و سلامت', active: location.pathname.startsWith('/visa') || location.pathname.startsWith('/medical-tourism'), items: [
+                  { label: 'راهنمای ویزا', to: '/visa' }, { label: 'ویزای درمانی ایران', to: '/visa/iran-medical' },
+                  { label: 'ویزای درمانی عراق', to: '/visa/iran-medical/iraq' }, { label: 'ویزای درمانی افغانستان', to: '/visa/iran-medical/afghanistan' },
+                  { label: 'ویزای درمانی پاکستان', to: '/visa/iran-medical/pakistan' }, { label: 'ویزای درمانی آذربایجان', to: '/visa/iran-medical/azerbaijan' },
+                  { label: 'ویزای درمانی ترکیه', to: '/visa/iran-medical/turkey' }, { label: 'ویزای درمانی ارمنستان', to: '/visa/iran-medical/armenia' },
+                  { label: 'ویزای درمانی گرجستان', to: '/visa/iran-medical/georgia' }, { label: 'مدارک لازم', to: '/visa/iran-medical/documents' },
+                  { label: 'هزینه ویزا', to: '/visa/iran-medical/cost' }, { label: 'ویزای همراه بیمار', to: '/visa/iran-medical/companion' },
+                  { label: 'گردشگری سلامت', to: '/medical-tourism' }, { label: 'عراق', to: '/medical-tourism/iraq' },
+                  { label: 'افغانستان', to: '/medical-tourism/afghanistan' }, { label: 'پاکستان', to: '/medical-tourism/pakistan' },
+                  { label: 'آذربایجان', to: '/medical-tourism/azerbaijan' }, { label: 'ترکیه', to: '/medical-tourism/turkey' },
+                  { label: 'ارمنستان', to: '/medical-tourism/armenia' }, { label: 'گرجستان', to: '/medical-tourism/georgia' },
+                ]},
+                { label: 'خدمات سفر', active: location.pathname.startsWith('/hotels') || location.pathname.startsWith('/flights') || location.pathname.startsWith('/taxi'), items: [
+                  { label: 'رزرو هتل', to: '/hotels' }, { label: 'هتل وان', to: '/hotels/van' },
+                  { label: 'هتل ارومیه', to: '/hotels/urmia' }, { label: 'هتل استانبول', to: '/hotels/istanbul' },
+                  { label: 'هتل اربیل', to: '/hotels/erbil' }, { label: 'هتل باکو', to: '/hotels/baku' },
+                  { label: 'رزرو گروهی هتل', to: '/hotels/groups' }, { label: 'بلیط هواپیما', to: '/flights' },
+                  { label: 'وان به استانبول', to: '/flights/van-istanbul' }, { label: 'استانبول به مقاصد جهان', to: '/flights/istanbul-worldwide' },
+                  { label: 'تاکسی ارومیه به فرودگاه وان', to: '/taxi/urmia-van-airport' },
+                ]},
+              ].map((group) => (
+                <div key={group.label} className="relative group">
+                  <button type="button" aria-haspopup="true" className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${group.active ? 'text-primary-700 bg-primary-50' : 'text-gray-600 hover:text-primary-700 hover:bg-sand-50'}`}>
+                    {group.label} ▾
+                  </button>
+                  <div className="absolute right-0 top-full hidden group-hover:block group-focus-within:block w-64 max-h-[75vh] overflow-y-auto rounded-xl bg-white shadow-xl border border-sand-100 p-2">
+                    {group.items.map((item) => (
+                      <Link key={item.to} to={item.to} className={`block rounded-lg px-3 py-2 text-sm ${location.pathname === item.to ? 'text-primary-700 bg-primary-50' : 'text-gray-600 hover:bg-primary-50 hover:text-primary-700'}`}>
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
               ))}
+              <Link to="/blog" className={`px-3 py-2 rounded-lg text-sm font-medium ${location.pathname.startsWith('/blog') ? 'text-primary-700 bg-primary-50' : 'text-gray-600 hover:text-primary-700 hover:bg-sand-50'}`}>مقالات</Link>
               <div className="relative group">
-                <button type="button" className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                  location.pathname.startsWith('/visa/iran-medical')
-                    ? 'text-primary-700 bg-primary-50'
-                    : 'text-gray-600 hover:text-primary-700 hover:bg-sand-50'
-                }`} aria-haspopup="true">
-                  راهنمای ویزای درمانی ▾
-                </button>
-                <div className="absolute right-0 top-full hidden group-hover:block group-focus-within:block w-60 rounded-xl bg-white shadow-xl border border-sand-100 p-2">
-                  {[
-                    { label: 'ویزای درمانی ایران (نوع T)', to: '/visa/iran-medical' },
-                    { label: 'ویزای درمانی عراق', to: '/visa/iran-medical/iraq' },
-                    { label: 'ویزای درمانی افغانستان', to: '/visa/iran-medical/afghanistan' },
-                    { label: 'ویزای درمانی پاکستان', to: '/visa/iran-medical/pakistan' },
-                    { label: 'ویزای درمانی آذربایجان', to: '/visa/iran-medical/azerbaijan' },
-                    { label: 'ویزای درمانی ترکیه', to: '/visa/iran-medical/turkey' },
-                    { label: 'ویزای درمانی ارمنستان', to: '/visa/iran-medical/armenia' },
-                    { label: 'ویزای درمانی گرجستان', to: '/visa/iran-medical/georgia' },
-                    { label: 'مدارک لازم', to: '/visa/iran-medical/documents' },
-                    { label: 'هزینه ویزای درمانی', to: '/visa/iran-medical/cost' },
-                    { label: 'ویزای همراه بیمار', to: '/visa/iran-medical/companion' },
-                  ].map((item) => (
-                    <Link key={item.to} to={item.to} className="block rounded-lg px-3 py-2 text-sm text-gray-600 hover:bg-primary-50 hover:text-primary-700">
-                      {item.label}
-                    </Link>
-                  ))}
+                <button type="button" aria-haspopup="true" className={`px-3 py-2 rounded-lg text-sm font-medium ${['/about','/license','/faq','/contact'].includes(location.pathname) ? 'text-primary-700 bg-primary-50' : 'text-gray-600 hover:text-primary-700 hover:bg-sand-50'}`}>درباره و پشتیبانی ▾</button>
+                <div className="absolute left-0 top-full hidden group-hover:block group-focus-within:block w-52 rounded-xl bg-white shadow-xl border border-sand-100 p-2">
+                  {[{label:'درباره آکای تراول',to:'/about'},{label:'مجوز فعالیت',to:'/license'},{label:'سوالات متداول',to:'/faq'},{label:'تماس با ما',to:'/contact'}].map(item => <Link key={item.to} to={item.to} className="block rounded-lg px-3 py-2 text-sm text-gray-600 hover:bg-primary-50 hover:text-primary-700">{item.label}</Link>)}
                 </div>
               </div>
             </nav>
@@ -119,39 +131,31 @@ export default function Layout({ children }: LayoutProps) {
 
           {/* Mobile Nav */}
           {menuOpen && (
-            <nav className="lg:hidden border-t border-sand-100 py-3">
-              <div className="grid grid-cols-2 gap-1">
-                {site.navigation.map((item) => (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                      location.pathname === item.to
-                        ? 'text-primary-700 bg-primary-50'
-                        : 'text-gray-600 hover:bg-sand-50'
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                ))}
+            <nav className="lg:hidden border-t border-sand-100 py-3 max-h-[75vh] overflow-y-auto">
+              <div className="flex flex-col gap-1">
+                <Link to="/" className="px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-sand-50">خانه</Link>
                 {[
-                  { label: 'ویزای درمانی ایران (نوع T)', to: '/visa/iran-medical' },
-                  { label: 'ویزای درمانی عراق', to: '/visa/iran-medical/iraq' },
-                  { label: 'ویزای درمانی افغانستان', to: '/visa/iran-medical/afghanistan' },
-                  { label: 'ویزای درمانی پاکستان', to: '/visa/iran-medical/pakistan' },
-                  { label: 'ویزای درمانی آذربایجان', to: '/visa/iran-medical/azerbaijan' },
-                  { label: 'ویزای درمانی ترکیه', to: '/visa/iran-medical/turkey' },
-                  { label: 'ویزای درمانی ارمنستان', to: '/visa/iran-medical/armenia' },
-                  { label: 'ویزای درمانی گرجستان', to: '/visa/iran-medical/georgia' },
-                  { label: 'مدارک لازم', to: '/visa/iran-medical/documents' },
-                  { label: 'هزینه ویزای درمانی', to: '/visa/iran-medical/cost' },
-                  { label: 'ویزای همراه بیمار', to: '/visa/iran-medical/companion' },
-                ].map((item) => (
-                  <Link key={item.to} to={item.to} className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    location.pathname === item.to ? 'text-primary-700 bg-primary-50' : 'text-gray-600 hover:bg-sand-50'
-                  }`}>
-                    {item.label}
-                  </Link>
+                  { title: 'تورهای خارجی', items: [
+                    {label:'همه تورها',to:'/tours'},{label:'ایروان',to:'/tours/yerevan'},{label:'وان',to:'/tours/van'},{label:'استانبول',to:'/tours/istanbul'},{label:'دبی',to:'/tours/dubai'},{label:'روسیه',to:'/tours/russia'},{label:'ترابزون',to:'/tours/trabzon'},{label:'باتومی',to:'/tours/batumi'},{label:'تفلیس',to:'/tours/tbilisi'},{label:'باکو',to:'/tours/baku'},{label:'اربیل',to:'/tours/erbil'},{label:'عمان',to:'/tours/oman'},{label:'نوروز',to:'/tours/nowruz'},{label:'کریسمس و سال نو',to:'/tours/christmas-newyear'},{label:'هالووین',to:'/tours/halloween'}
+                  ]},
+                  { title: 'ویزا و گردشگری سلامت', items: [
+                    {label:'راهنمای ویزا',to:'/visa'},{label:'ویزای درمانی ایران',to:'/visa/iran-medical'},{label:'ویزای درمانی عراق',to:'/visa/iran-medical/iraq'},{label:'ویزای درمانی افغانستان',to:'/visa/iran-medical/afghanistan'},{label:'ویزای درمانی پاکستان',to:'/visa/iran-medical/pakistan'},{label:'ویزای درمانی آذربایجان',to:'/visa/iran-medical/azerbaijan'},{label:'ویزای درمانی ترکیه',to:'/visa/iran-medical/turkey'},{label:'ویزای درمانی ارمنستان',to:'/visa/iran-medical/armenia'},{label:'ویزای درمانی گرجستان',to:'/visa/iran-medical/georgia'},{label:'مدارک لازم',to:'/visa/iran-medical/documents'},{label:'هزینه ویزا',to:'/visa/iran-medical/cost'},{label:'ویزای همراه بیمار',to:'/visa/iran-medical/companion'},{label:'گردشگری سلامت',to:'/medical-tourism'},{label:'عراق',to:'/medical-tourism/iraq'},{label:'افغانستان',to:'/medical-tourism/afghanistan'},{label:'پاکستان',to:'/medical-tourism/pakistan'},{label:'آذربایجان',to:'/medical-tourism/azerbaijan'},{label:'ترکیه',to:'/medical-tourism/turkey'},{label:'ارمنستان',to:'/medical-tourism/armenia'},{label:'گرجستان',to:'/medical-tourism/georgia'}
+                  ]},
+                  { title: 'خدمات سفر', items: [
+                    {label:'رزرو هتل',to:'/hotels'},{label:'هتل وان',to:'/hotels/van'},{label:'هتل ارومیه',to:'/hotels/urmia'},{label:'هتل استانبول',to:'/hotels/istanbul'},{label:'هتل اربیل',to:'/hotels/erbil'},{label:'هتل باکو',to:'/hotels/baku'},{label:'رزرو گروهی هتل',to:'/hotels/groups'},{label:'بلیط هواپیما',to:'/flights'},{label:'وان به استانبول',to:'/flights/van-istanbul'},{label:'استانبول به مقاصد جهان',to:'/flights/istanbul-worldwide'},{label:'تاکسی ارومیه به فرودگاه وان',to:'/taxi/urmia-van-airport'}
+                  ]},
+                  { title: 'درباره و پشتیبانی', items: [
+                    {label:'درباره ما',to:'/about'},{label:'مجوز فعالیت',to:'/license'},{label:'مقالات گردشگری',to:'/blog'},{label:'سوالات متداول',to:'/faq'},{label:'تماس با ما',to:'/contact'}
+                  ]}
+                ].map(group => (
+                  <section key={group.title} className="border-t border-sand-100 pt-2 mt-1">
+                    <h3 className="px-3 py-2 text-xs font-bold text-primary-700">{group.title}</h3>
+                    <div className="grid grid-cols-2 gap-1">
+                      {group.items.map(item => (
+                        <Link key={item.to} to={item.to} className={`px-3 py-2 rounded-lg text-sm ${location.pathname === item.to ? 'text-primary-700 bg-primary-50 font-semibold' : 'text-gray-600 hover:bg-sand-50'}`}>{item.label}</Link>
+                      ))}
+                    </div>
+                  </section>
                 ))}
               </div>
             </nav>
