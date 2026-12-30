@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Phone, MessageCircle, Menu, X, ShieldCheck } from 'lucide-react';
+import { Phone, MessageCircle, Menu, X } from 'lucide-react';
 import { site, waLink } from '@/data/site';
 
 interface LayoutProps {
@@ -35,9 +35,9 @@ export default function Layout({ children }: LayoutProps) {
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2 flex-shrink-0">
-              <div className="w-10 h-10 rounded-xl bg-primary-700 flex items-center justify-center">
-                <ShieldCheck className="text-accent-400" size={22} />
-              </div>
+              <div className="w-11 h-11 rounded-xl overflow-hidden bg-primary-700 ring-1 ring-primary-200/60 shadow-sm flex-shrink-0">
+                  <img src="/favicon.svg?v=20261231" alt="Akay Travel" className="w-full h-full object-cover" />
+                </div>
               <div>
                 <p className="font-bold text-primary-800 text-lg leading-tight">{site.name}</p>
                 <p className="text-[10px] text-gray-500 leading-tight">مجوز رسمی گردشگری</p>
@@ -173,8 +173,8 @@ export default function Layout({ children }: LayoutProps) {
             {/* Brand */}
             <div className="lg:col-span-2">
               <div className="flex items-center gap-2 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-primary-700 flex items-center justify-center">
-                  <ShieldCheck className="text-accent-400" size={22} />
+                <div className="w-11 h-11 rounded-xl overflow-hidden bg-primary-700 ring-1 ring-primary-200/60 shadow-sm flex-shrink-0">
+                  <img src="/favicon.svg?v=20261231" alt="Akay Travel" className="w-full h-full object-cover" />
                 </div>
                 <p className="font-bold text-white text-lg">{site.name}</p>
               </div>
