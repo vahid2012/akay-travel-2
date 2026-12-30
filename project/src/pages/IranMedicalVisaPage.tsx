@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, BadgeCheck, ClipboardList, FileCheck2, Globe2, MessageCircle, Plane, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, BadgeCheck, ClipboardList, Globe2, MessageCircle, Plane, ShieldCheck } from 'lucide-react';
 import SeoHead from '@/components/SeoHead';
 import { site, waLink } from '@/data/site';
 
