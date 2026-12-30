@@ -30,7 +30,9 @@ export const site = {
   navigation: [
     { label: 'خانه', to: '/' },
     { label: 'تورهای خارجی', to: '/tours' },
+    { label: 'ویزا و ویزای درمانی ایران', to: '/visa' },
     { label: 'گردشگری سلامت', to: '/medical-tourism' },
+      { label: 'راهنمای ویزا و ویزای درمانی ایران', to: '/visa' },
     { label: 'رزرو هتل', to: '/hotels' },
     { label: 'بلیط هواپیما', to: '/flights' },
     { label: 'تاکسی ارومیه به وان', to: '/taxi/urmia-van-airport' },
