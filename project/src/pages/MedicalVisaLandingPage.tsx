@@ -24,7 +24,7 @@ export default function MedicalVisaLandingPage() {
   const guide = slug ? topics[slug] : undefined;
   const invalid = Boolean(slug && !market && !guide);
   const title = (market ? market.keyword + '؛ شرایط و مسیر درخواست' : guide ? guide.title : 'ویزای درمانی ایران (T Visa)؛ شرایط، مدارک و مراحل') + ' | آکای تراول';
-  const description = market ? market.intro : guide ? guide.description : 'راهنمای ویزای درمانی ایران نوع T، مدارک و مراحل درخواست؛ آکای تراول با مجوز گردشگری سلامت و کد وزارت امور خارجه، ثبت و پیگیری درخواست را انجام می‌دهد.';
+  const description = market ? market.intro : guide ? guide.description : 'راهنمای ویزای درمانی ایران نوع T، مدارک و مراحل درخواست؛ آکای تراول با مجوز گردشگری سلامت و عضویت در سامانه رسمی گردشگری سلامت، ثبت و پیگیری درخواست را انجام می‌دهد.';
   const canonical = site.url + '/visa/iran-medical' + (slug ? '/' + slug : '');
   const faq = guide?.faq || (market ? [{q:'آیا برای سفر درمانی به ایران حتماً ویزای T لازم است؟',a:'این موضوع به تابعیت، نوع گذرنامه، مدت اقامت و مقررات جاری بستگی دارد. پیش از سفر از مرجع رسمی استعلام کنید.'},{q:'پیش‌نیاز ویزای درمانی نوع T چیست؟',a:'سامانه رسمی وزارت امور خارجه نامه تأیید یکی از مراکز درمانی مجاز را از مدارک لازم اعلام کرده است.'}] : [{q:'ویزای درمانی ایران چیست؟',a:'ویزای نوع T برای اتباع خارجی متقاضی سفر به ایران با هدف درمان تعریف شده و طبق سامانه رسمی به نامه تأیید مرکز درمانی مجاز نیاز دارد.'},{q:'آیا نامه مرکز درمانی صدور ویزا را تضمین می‌کند؟',a:'خیر. پذیرش مرکز درمانی و تصمیم صدور ویزا دو موضوع جدا هستند؛ تصمیم نهایی با مراجع رسمی است.'},{q:'هزینه ویزای درمانی ایران چقدر است؟',a:'تعرفه بر اساس تابعیت و محل اقدام ممکن است متفاوت باشد و باید از سامانه یا نمایندگی رسمی استعلام شود.'}]);
   if (invalid) return <Navigate to="/visa/iran-medical" replace />;
@@ -49,7 +49,7 @@ export default function MedicalVisaLandingPage() {
           <a href={waLink('بررسی اولیه ویزای درمانی ایران' + (market ? ' برای متقاضیان ' + market.name : ''))} target="_blank" rel="nofollow noopener" className="inline-flex items-center gap-2 rounded-xl bg-green-500 px-5 py-3 font-bold hover:bg-green-600"><MessageCircle size={18}/> بررسی اولیه درخواست</a>
           <a href="https://evisatraveller.mfa.ir/en/request/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-3 font-semibold hover:bg-white/10">سامانه رسمی وزارت خارجه <ArrowLeft size={16}/></a>
         </div>
-        <p className="mt-4 text-xs text-white/60">آکای تراول دارای مجوز گردشگری سلامت، عضو سامانه مربوط و دارای کد از وزارت امور خارجه ایران است و درخواست ویزای درمانی را از طرف متقاضی ثبت و پیگیری می‌کند؛ تصمیم صدور ویزا با مرجع رسمی است.</p>
+        <p className="mt-4 text-xs text-white/60">آکای تراول دارای مجوز گردشگری سلامت، عضو <a href="https://ht.mcth.ir/" target="_blank" rel="noopener noreferrer" className="underline">سامانه رسمی گردشگری سلامت</a> است و درخواست ویزای درمانی را از طرف متقاضی ثبت و پیگیری می‌کند؛ تصمیم صدور ویزا با مرجع رسمی است.</p>
       </div>
     </section>
     <main className="max-w-6xl mx-auto px-4 py-10 md:py-14">
