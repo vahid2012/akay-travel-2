@@ -23,14 +23,9 @@ export default function FlightPage() {
   const jsonLd = [
     {
       '@context': 'https://schema.org',
-      '@type': 'Product',
+      '@type': 'Service',
       name: flight.title,
       description: flight.metaDescription,
-      offers: {
-        '@type': 'Offer',
-        price: flight.priceFrom,
-        priceCurrency: 'IRR',
-      },
       provider: {
         '@type': 'TravelAgency',
         name: site.fullName,
