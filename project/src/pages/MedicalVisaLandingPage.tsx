@@ -23,7 +23,6 @@ export default function MedicalVisaLandingPage() {
   const market = slug ? countries[slug] : undefined;
   const guide = slug ? topics[slug] : undefined;
   const invalid = Boolean(slug && !market && !guide);
-  const heading = market ? market.keyword : guide ? guide.keyword : 'ویزای درمانی ایران نوع T';
   const title = (market ? market.keyword + '؛ شرایط و مسیر درخواست' : guide ? guide.title : 'ویزای درمانی ایران (T Visa)؛ شرایط، مدارک و مراحل') + ' | آکای تراول';
   const description = market ? market.intro : guide ? guide.description : 'راهنمای جامع ویزای درمانی ایران نوع T، شرایط، مدارک لازم، هزینه‌ها، همراه بیمار و مسیر درخواست برای متقاضیان کشورهای همسایه.';
   const canonical = site.url + '/visa/iran-medical' + (slug ? '/' + slug : '');
