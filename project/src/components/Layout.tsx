@@ -3,6 +3,50 @@ import { Link, useLocation } from 'react-router-dom';
 import { Phone, MessageCircle, Menu, X } from 'lucide-react';
 import { site, waLink } from '@/data/site';
 
+type LayoutLocale = 'fa' | 'ar' | 'ur' | 'tr' | 'az' | 'hy' | 'ka';
+function getLayoutLocale(path: string): LayoutLocale {
+  const p = path.toLowerCase();
+  if (p.includes('iraq-medical-visa-iran-arabic') || p.startsWith('/medical-tourism/iraq') || p.endsWith('/iraq')) return 'ar';
+  if (p.includes('pakistan-medical-visa-iran-urdu') || p.startsWith('/medical-tourism/pakistan') || p.endsWith('/pakistan')) return 'ur';
+  if (p.includes('turkiye-medical-visa-iran-turkish') || p.startsWith('/medical-tourism/turkey') || p.startsWith('/medical-tourism/turkiye') || p.endsWith('/turkey')) return 'tr';
+  if (p.includes('azerbaijan-medical-visa-iran-azeri') || p.startsWith('/medical-tourism/azerbaijan') || p.endsWith('/azerbaijan')) return 'az';
+  if (p.includes('armenia-medical-visa-iran-armenian') || p.startsWith('/medical-tourism/armenia') || p.endsWith('/armenia')) return 'hy';
+  if (p.includes('georgia-medical-visa-iran-georgian') || p.startsWith('/medical-tourism/georgia') || p.endsWith('/georgia')) return 'ka';
+  if (p.includes('afghanistan-medical-visa-iran-dari') || p.startsWith('/medical-tourism/afghanistan') || p.endsWith('/afghanistan')) return 'fa';
+  if (p.startsWith('/ar/')) return 'ar';
+  if (p.startsWith('/ur/')) return 'ur';
+  if (p.startsWith('/tr/')) return 'tr';
+  if (p.startsWith('/az/')) return 'az';
+  if (p.startsWith('/hy/')) return 'hy';
+  if (p.startsWith('/ka/')) return 'ka';
+  return 'fa';
+}
+
+const translations: Record<Exclude<LayoutLocale, 'fa'>, Record<string, string>> = {
+  ar: {
+    'مجوز رسمی گردشگری':'ترخيص سياحي رسمي','خانه':'الرئيسية','تورهای خارجی':'الجولات الخارجية','همه تورها':'جميع الجولات','ایروان':'يريفان','وان':'وان','استانبول':'إسطنبول','دبی':'دبي','روسیه':'روسيا','ترابزون':'طرابزون','باتومی':'باتومي','تفلیس':'تبليسي','باکو':'باكو','اربیل':'أربيل','عمان':'عُمان','تورهای نوروز و مناسبتی':'جولات نوروز والمناسبات','کریسمس و سال نو':'عيد الميلاد ورأس السنة','هالووین':'الهالوين','ویزا و سلامت':'التأشيرات والسياحة العلاجية','راهنمای ویزا':'دليل التأشيرات','ویزای درمانی ایران':'التأشيرة العلاجية إلى إيران','ویزای درمانی عراق':'التأشيرة العلاجية للعراقيين','ویزای درمانی افغانستان':'التأشيرة العلاجية للأفغان','ویزای درمانی پاکستان':'التأشيرة العلاجية للباكستانيين','ویزای درمانی آذربایجان':'التأشيرة العلاجية للأذربيجانيين','ویزای درمانی ترکیه':'التأشيرة العلاجية للأتراك','ویزای درمانی ارمنستان':'التأشيرة العلاجية للأرمن','ویزای درمانی گرجستان':'التأشيرة العلاجية للجورجيين','مدارک لازم':'الوثائق المطلوبة','هزینه ویزا':'تكلفة التأشيرة','ویزای همراه بیمار':'تأشيرة مرافق المريض','گردشگری سلامت':'السياحة العلاجية','عراق':'العراق','افغانستان':'أفغانستان','پاکستان':'باكستان','آذربایجان':'أذربيجان','ترکیه':'تركيا','ارمنستان':'أرمينيا','گرجستان':'جورجيا','خدمات سفر':'خدمات السفر','رزرو هتل':'حجز الفنادق','هتل وان':'فنادق وان','هتل ارومیه':'فنادق أرومية','هتل استانبول':'فنادق إسطنبول','هتل اربیل':'فنادق أربيل','هتل باکو':'فنادق باكو','رزرو گروهی هتل':'حجز فنادق للمجموعات','بلیط هواپیما':'تذاكر الطيران','وان به استانبول':'وان إلى إسطنبول','استانبول به مقاصد جهان':'إسطنبول إلى وجهات العالم','تاکسی ارومیه به فرودگاه وان':'سيارة أجرة من أرومية إلى مطار وان','مقالات':'المقالات','درباره و پشتیبانی':'عن الشركة والدعم','درباره آکای تراول':'عن آكاي ترافل','مجوز فعالیت':'ترخيص النشاط','سوالات متداول':'الأسئلة الشائعة','تماس با ما':'اتصل بنا','واتساپ':'واتساب','منو':'القائمة','تورهای محبوب':'الجولات الشائعة','هتل‌ها':'الفنادق','شرکت':'الشركة','همکاران ما':'شركاؤنا','تماس':'اتصال','تمامی حقوق محفوظ است.':'جميع الحقوق محفوظة.','درباره ما':'من نحن','مقالات گردشگری':'مقالات سياحية','نوروز':'نوروز','خدمات آکای تراول':'خدمات آكاي ترافل'
+  },
+  ur: {
+    'مجوز رسمی گردشگری':'سرکاری سیاحتی لائسنس','خانه':'ہوم','تورهای خارجی':'بین الاقوامی ٹورز','همه تورها':'تمام ٹورز','ایروان':'یریوان','وان':'وان','استانبول':'استنبول','دبی':'دبئی','روسیه':'روس','ترابزون':'ترابزون','باتومی':'باتومی','تفلیس':'تبلیسی','باکو':'باکو','اربیل':'اربیل','عمان':'عمان','تورهای نوروز و مناسبتی':'نوروز اور خصوصی ٹورز','کریسمس و سال نو':'کرسمس اور نیا سال','هالووین':'ہالووین','ویزا و سلامت':'ویزا اور طبی سیاحت','راهنمای ویزا':'ویزا گائیڈ','ویزای درمانی ایران':'ایران کا میڈیکل ویزا','ویزای درمانی عراق':'عراقی شہریوں کا میڈیکل ویزا','ویزای درمانی افغانستان':'افغان شہریوں کا میڈیکل ویزا','ویزای درمانی پاکستان':'پاکستانی شہریوں کا میڈیکل ویزا','ویزای درمانی آذربایجان':'آذربائیجانی شہریوں کا میڈیکل ویزا','ویزای درمانی ترکیه':'ترک شہریوں کا میڈیکل ویزا','ویزای درمانی ارمنستان':'آرمینیائی شہریوں کا میڈیکل ویزا','ویزای درمانی گرجستان':'جارجیائی شہریوں کا میڈیکل ویزا','مدارک لازم':'ضروری دستاویزات','هزینه ویزا':'ویزا فیس','ویزای همراه بیمار':'مریض کے ساتھی کا ویزا','گردشگری سلامت':'طبی سیاحت','عراق':'عراق','افغانستان':'افغانستان','پاکستان':'پاکستان','آذربایجان':'آذربائیجان','ترکیه':'ترکی','ارمنستان':'آرمینیا','گرجستان':'جارجیا','خدمات سفر':'سفری خدمات','رزرو هتل':'ہوٹل بکنگ','هتل وان':'وان کے ہوٹل','هتل ارومیه':'ارومیہ کے ہوٹل','هتل استانبول':'استنبول کے ہوٹل','هتل اربیل':'اربیل کے ہوٹل','هتل باکو':'باکو کے ہوٹل','رزرو گروهی هتل':'گروپ ہوٹل بکنگ','بلیط هواپیما':'ہوائی ٹکٹ','وان به استانبول':'وان سے استنبول','استانبول به مقاصد جهان':'استنبول سے عالمی مقامات','تاکسی ارومیه به فرودگاه وان':'ارومیہ سے وان ایئرپورٹ ٹیکسی','مقالات':'مضامین','درباره و پشتیبانی':'ہمارے بارے میں اور معاونت','درباره آکای تراول':'آکای ٹریول کے بارے میں','مجوز فعالیت':'کاروباری لائسنس','سوالات متداول':'اکثر پوچھے گئے سوالات','تماس با ما':'رابطہ کریں','واتساپ':'واٹس ایپ','منو':'مینو','تورهای محبوب':'مقبول ٹورز','هتل‌ها':'ہوٹلز','شرکت':'کمپنی','همکاران ما':'ہمارے شراکت دار','تماس':'کال کریں','تمامی حقوق محفوظ است.':'جملہ حقوق محفوظ ہیں۔','درباره ما':'ہمارے بارے میں','مقالات گردشگری':'سیاحتی مضامین','نوروز':'نوروز','خدمات آکای تراول':'آکای ٹریول کی خدمات'
+  },
+  tr: {
+    'مجوز رسمی گردشگری':'Resmî turizm lisansı','خانه':'Ana Sayfa','تورهای خارجی':'Yurt Dışı Turlar','همه تورها':'Tüm Turlar','ایروان':'Erivan','وان':'Van','استانبول':'İstanbul','دبی':'Dubai','روسیه':'Rusya','ترابزون':'Trabzon','باتومی':'Batum','تفلیس':'Tiflis','باکو':'Bakü','اربیل':'Erbil','عمان':'Umman','تورهای نوروز و مناسبتی':'Nevruz ve Özel Turlar','کریسمس و سال نو':'Noel ve Yeni Yıl','هالووین':'Cadılar Bayramı','ویزا و سلامت':'Vize ve Sağlık Turizmi','راهنمای ویزا':'Vize Rehberi','ویزای درمانی ایران':'İran Sağlık Vizesi','ویزای درمانی عراق':'Irak vatandaşları için sağlık vizesi','ویزای درمانی افغانستان':'Afganistan vatandaşları için sağlık vizesi','ویزای درمانی پاکستان':'Pakistan vatandaşları için sağlık vizesi','ویزای درمانی آذربایجان':'Azerbaycan vatandaşları için sağlık vizesi','ویزای درمانی ترکیه':'Türkiye vatandaşları için sağlık vizesi','ویزای درمانی ارمنستان':'Ermenistan vatandaşları için sağlık vizesi','ویزای درمانی گرجستان':'Gürcistan vatandaşları için sağlık vizesi','مدارک لازم':'Gerekli Belgeler','هزینه ویزا':'Vize Ücreti','ویزای همراه بیمار':'Hasta Refakatçi Vizesi','گردشگری سلامت':'Sağlık Turizmi','عراق':'Irak','افغانستان':'Afganistan','پاکستان':'Pakistan','آذربایجان':'Azerbaycan','ترکیه':'Türkiye','ارمنستان':'Ermenistan','گرجستان':'Gürcistan','خدمات سفر':'Seyahat Hizmetleri','رزرو هتل':'Otel Rezervasyonu','هتل وان':'Van Otelleri','هتل ارومیه':'Urumiye Otelleri','هتل استانبول':'İstanbul Otelleri','هتل اربیل':'Erbil Otelleri','هتل باکو':'Bakü Otelleri','رزرو گروهی هتل':'Grup Otel Rezervasyonu','بلیط هواپیما':'Uçak Bileti','وان به استانبول':'Van–İstanbul','استانبول به مقاصد جهان':'İstanbul’dan Dünya Destinasyonlarına','تاکسی ارومیه به فرودگاه وان':'Urumiye–Van Havalimanı Transferi','مقالات':'Makaleler','درباره و پشتیبانی':'Hakkımızda ve Destek','درباره آکای تراول':'Akay Travel Hakkında','مجوز فعالیت':'Faaliyet Lisansı','سوالات متداول':'Sıkça Sorulan Sorular','تماس با ما':'İletişim','واتساپ':'WhatsApp','منو':'Menü','تورهای محبوب':'Popüler Turlar','هتل‌ها':'Oteller','شرکت':'Şirket','همکاران ما':'İş Ortaklarımız','تماس':'Ara','تمامی حقوق محفوظ است.':'Tüm hakları saklıdır.','درباره ما':'Hakkımızda','مقالات گردشگری':'Seyahat Yazıları','نوروز':'Nevruz','خدمات آکای تراول':'Akay Travel hizmetleri'
+  },
+  az: {
+    'مجوز رسمی گردشگری':'Rəsmi turizm lisenziyası','خانه':'Ana səhifə','تورهای خارجی':'Xarici turlar','همه تورها':'Bütün turlar','ایروان':'İrəvan','وان':'Van','استانبول':'İstanbul','دبی':'Dubay','روسیه':'Rusiya','ترابزون':'Trabzon','باتومی':'Batumi','تفلیس':'Tbilisi','باکو':'Bakı','اربیل':'Ərbil','عمان':'Oman','تورهای نوروز و مناسبتی':'Novruz və xüsusi turlar','کریسمس و سال نو':'Milad və Yeni il','هالووین':'Hellouin','ویزا و سلامت':'Viza və sağlamlıq turizmi','راهنمای ویزا':'Viza bələdçisi','ویزای درمانی ایران':'İran tibbi vizası','ویزای درمانی عراق':'İraq vətəndaşları üçün tibbi viza','ویزای درمانی افغانستان':'Əfqanıstan vətəndaşları üçün tibbi viza','ویزای درمانی پاکستان':'Pakistan vətəndaşları üçün tibbi viza','ویزای درمانی آذربایجان':'Azərbaycan vətəndaşları üçün tibbi viza','ویزای درمانی ترکیه':'Türkiyə vətəndaşları üçün tibbi viza','ویزای درمانی ارمنستان':'Ermənistan vətəndaşları üçün tibbi viza','ویزای درمانی گرجستان':'Gürcüstan vətəndaşları üçün tibbi viza','مدارک لازم':'Tələb olunan sənədlər','هزینه ویزا':'Viza xərci','ویزای همراه بیمار':'Xəstə müşayiətçisi vizası','گردشگری سلامت':'Sağlamlıq turizmi','عراق':'İraq','افغانستان':'Əfqanıstan','پاکستان':'Pakistan','آذربایجان':'Azərbaycan','ترکیه':'Türkiyə','ارمنستان':'Ermənistan','گرجستان':'Gürcüstan','خدمات سفر':'Səyahət xidmətləri','رزرو هتل':'Otel rezervasiyası','هتل وان':'Van otelləri','هتل ارومیه':'Urmiya otelləri','هتل استانبول':'İstanbul otelləri','هتل اربیل':'Ərbil otelləri','هتل باکو':'Bakı otelləri','رزرو گروهی هتل':'Qrup otel rezervasiyası','بلیط هواپیما':'Təyyarə bileti','وان به استانبول':'Van–İstanbul','استانبول به مقاصد جهان':'İstanbuldan dünya istiqamətlərinə','تاکسی ارومیه به فرودگاه وان':'Urmiya–Van hava limanı taksisi','مقالات':'Məqalələr','درباره و پشتیبانی':'Haqqımızda və dəstək','درباره آکای تراول':'Akay Travel haqqında','مجوز فعالیت':'Fəaliyyət lisenziyası','سوالات متداول':'Tez-tez verilən suallar','تماس با ما':'Əlaqə','واتساپ':'WhatsApp','منو':'Menyu','تورهای محبوب':'Populyar turlar','هتل‌ها':'Otellər','شرکت':'Şirkət','همکاران ما':'Tərəfdaşlarımız','تماس':'Zəng et','تمامی حقوق محفوظ است.':'Bütün hüquqlar qorunur.','درباره ما':'Haqqımızda','مقالات گردشگری':'Səyahət məqalələri','نوروز':'Novruz','خدمات آکای تراول':'Akay Travel xidmətləri'
+  },
+  hy: {
+    'مجوز رسمی گردشگری':'Պաշտոնական զբոսաշրջային լիցենզիա','خانه':'Գլխավոր','تورهای خارجی':'Արտասահմանյան տուրեր','همه تورها':'Բոլոր տուրերը','ایروان':'Երևան','وان':'Վան','استانبول':'Ստամբուլ','دبی':'Դուբայ','روسیه':'Ռուսաստան','ترابزون':'Տրապիզոն','باتومی':'Բաթումի','تفلیس':'Թբիլիսի','باکو':'Բաքու','اربیل':'Էրբիլ','عمان':'Օման','تورهای نوروز و مناسبتی':'Նովրուզի և հատուկ տուրեր','کریسمس و سال نو':'Սուրբ Ծնունդ և Նոր տարի','هالووین':'Հելոուին','ویزا و سلامت':'Վիզա և առողջապահական տուրիզմ','راهنمای ویزا':'Վիզայի ուղեցույց','ویزای درمانی ایران':'Իրանի բժշկական վիզա','ویزای درمانی عراق':'Բժշկական վիզա Իրաքի քաղաքացիների համար','ویزای درمانی افغانستان':'Բժշկական վիզա Աֆղանստանի քաղաքացիների համար','ویزای درمانی پاکستان':'Բժշկական վիզա Պակիստանի քաղաքացիների համար','ویزای درمانی آذربایجان':'Բժշկական վիզա Ադրբեջանի քաղաքացիների համար','ویزای درمانی ترکیه':'Բժշկական վիզա Թուրքիայի քաղաքացիների համար','ویزای درمانی ارمنستان':'Բժշկական վիզա Հայաստանի քաղաքացիների համար','ویزای درمانی گرجستان':'Բժշկական վիզա Վրաստանի քաղաքացիների համար','مدارک لازم':'Պահանջվող փաստաթղթեր','هزینه ویزا':'Վիզայի արժեքը','ویزای همراه بیمار':'Հիվանդի ուղեկցողի վիզա','گردشگری سلامت':'Առողջապահական տուրիզմ','عراق':'Իրաք','افغانستان':'Աֆղանստան','پاکستان':'Պակիստան','آذربایجان':'Ադրբեջան','ترکیه':'Թուրքիա','ارمنستان':'Հայաստան','گرجستان':'Վրաստան','خدمات سفر':'Ճանապարհորդական ծառայություններ','رزرو هتل':'Հյուրանոցի ամրագրում','هتل وان':'Վանի հյուրանոցներ','هتل ارومیه':'Ուրմիայի հյուրանոցներ','هتل استانبول':'Ստամբուլի հյուրանոցներ','هتل اربیل':'Էրբիլի հյուրանոցներ','هتل باکو':'Բաքվի հյուրանոցներ','رزرو گروهی هتل':'Խմբային ամրագրում','بلیط هواپیما':'Ավիատոմս','وان به استانبول':'Վան–Ստամբուլ','استانبول به مقاصد جهان':'Ստամբուլից դեպի աշխարհի ուղղություններ','تاکسی ارومیه به فرودگاه وان':'Ուրմիա–Վանի օդանավակայան տաքսի','مقالات':'Հոդվածներ','درباره و پشتیبانی':'Մեր մասին և աջակցություն','درباره آکای تراول':'Akay Travel-ի մասին','مجوز فعالیت':'Գործունեության լիցենզիա','سوالات متداول':'Հաճախ տրվող հարցեր','تماس با ما':'Կապ մեզ հետ','واتساپ':'WhatsApp','منو':'Մենյու','تورهای محبوب':'Հանրաճանաչ տուրեր','هتل‌ها':'Հյուրանոցներ','شرکت':'Ընկերություն','همکاران ما':'Մեր գործընկերները','تماس':'Զանգահարել','تمامی حقوق محفوظ است.':'Բոլոր իրավունքները պաշտպանված են։','درباره ما':'Մեր մասին','مقالات گردشگری':'Ճամփորդական հոդվածներ','نوروز':'Նովրուզ','خدمات آکای تراول':'Akay Travel-ի ծառայություններ'
+  },
+  ka: {
+    'مجوز رسمی گردشگری':'ოფიციალური ტურიზმის ლიცენზია','خانه':'მთავარი','تورهای خارجی':'უცხოური ტურები','همه تورها':'ყველა ტური','ایروان':'ერევანი','وان':'ვანი','استانبول':'სტამბოლი','دبی':'დუბაი','روسیه':'რუსეთი','ترابزون':'ტრაპიზონი','باتومی':'ბათუმი','تفلیس':'თბილისი','باکو':'ბაქო','اربیل':'ერბილი','عمان':'ომანი','تورهای نوروز و مناسبتی':'ნოვრუზისა და სპეციალური ტურები','کریسمس و سال نو':'შობა და ახალი წელი','هالووین':'ჰელოუინი','ویزا و سلامت':'ვიზა და სამედიცინო ტურიზმი','راهنمای ویزا':'ვიზის გზამკვლევი','ویزای درمانی ایران':'ირანის სამედიცინო ვიზა','ویزای درمانی عراق':'სამედიცინო ვიზა ერაყის მოქალაქეებისთვის','ویزای درمانی افغانستان':'სამედიცინო ვიზა ავღანეთის მოქალაქეებისთვის','ویزای درمانی پاکستان':'სამედიცინო ვიზა პაკისტანის მოქალაქეებისთვის','ویزای درمانی آذربایجان':'სამედიცინო ვიზა აზერბაიჯანის მოქალაქეებისთვის','ویزای درمانی ترکیه':'სამედიცინო ვიზა თურქეთის მოქალაქეებისთვის','ویزای درمانی ارمنستان':'სამედიცინო ვიზა სომხეთის მოქალაქეებისთვის','ویزای درمانی گرجستان':'სამედიცინო ვიზა საქართველოს მოქალაქეებისთვის','مدارک لازم':'საჭირო დოკუმენტები','هزینه ویزا':'ვიზის ღირებულება','ویزای همراه بیمار':'პაციენტის თანმხლები პირის ვიზა','گردشگری سلامت':'სამედიცინო ტურიზმი','عراق':'ერაყი','افغانستان':'ავღანეთი','پاکستان':'პაკისტანი','آذربایجان':'აზერბაიჯანი','ترکیه':'თურქეთი','ارمنستان':'სომხეთი','گرجستان':'საქართველო','خدمات سفر':'სამოგზაურო მომსახურება','رزرو هتل':'სასტუმროს დაჯავშნა','هتل وان':'ვანის სასტუმროები','هتل ارومیه':'ურმიის სასტუმროები','هتل استانبول':'სტამბოლის სასტუმროები','هتل اربیل':'ერბილის სასტუმროები','هتل باکو':'ბაქოს სასტუმროები','رزرو گروهی هتل':'ჯგუფური დაჯავშნა','بلیط هواپیما':'ავიაბილეთი','وان به استانبول':'ვანი–სტამბოლი','استانبول به مقاصد جهان':'სტამბოლიდან მსოფლიოს მიმართულებით','تاکسی ارومیه به فرودگاه وان':'ურმია–ვანის აეროპორტის ტაქსი','مقالات':'სტატიები','درباره و پشتیبانی':'ჩვენ შესახებ და მხარდაჭერა','درباره آکای تراول':'Akay Travel-ის შესახებ','مجوز فعالیت':'საქმიანობის ლიცენზია','سوالات متداول':'ხშირად დასმული კითხვები','تماس با ما':'კონტაქტი','واتساپ':'WhatsApp','منو':'მენიუ','تورهای محبوب':'პოპულარული ტურები','هتل‌ها':'სასტუმროები','شرکت':'კომპანია','همکاران ما':'ჩვენი პარტნიორები','تماس':'დარეკვა','تمامی حقوق محفوظ است.':'ყველა უფლება დაცულია.','درباره ما':'ჩვენ შესახებ','مقالات گردشگری':'სამოგზაურო სტატიები','نوروز':'ნოვრუზი','خدمات آکای تراول':'Akay Travel-ის მომსახურება'
+  }
+};
+function translateLayout(value: string, locale: LayoutLocale): string {
+  if (locale === 'fa') return value;
+  return translations[locale][value] || value;
+}
+
 interface LayoutProps {
   children: React.ReactNode;
 }
@@ -11,6 +55,9 @@ export default function Layout({ children }: LayoutProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const locale = getLayoutLocale(location.pathname);
+  const rtl = locale === 'fa' || locale === 'ar' || locale === 'ur';
+  const t = (value: string) => translateLayout(value, locale);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -24,7 +71,7 @@ export default function Layout({ children }: LayoutProps) {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div dir={rtl ? "rtl" : "ltr"} lang={locale} className="min-h-screen flex flex-col">
       {/* Header */}
       <header
         className={`sticky top-0 z-50 transition-all duration-300 ${
@@ -40,50 +87,50 @@ export default function Layout({ children }: LayoutProps) {
                 </div>
               <div>
                 <p className="font-bold text-primary-800 text-lg leading-tight">{site.name}</p>
-                <p className="text-[10px] text-gray-500 leading-tight">مجوز رسمی گردشگری</p>
+                <p className="text-[10px] text-gray-500 leading-tight">{t('مجوز رسمی گردشگری')}</p>
               </div>
             </Link>
 
             {/* Desktop Nav */}
             <nav className="hidden lg:flex items-center gap-1">
-              <Link to="/" className={`px-3 py-2 rounded-lg text-sm font-medium ${location.pathname === '/' ? 'text-primary-700 bg-primary-50' : 'text-gray-600 hover:text-primary-700 hover:bg-sand-50'}`}>خانه</Link>
+              <Link to="/" className={`px-3 py-2 rounded-lg text-sm font-medium ${location.pathname === '/' ? 'text-primary-700 bg-primary-50' : 'text-gray-600 hover:text-primary-700 hover:bg-sand-50'}`}>{t('خانه')}</Link>
               {[
-                { label: 'تورهای خارجی', active: location.pathname.startsWith('/tours'), items: [
-                  { label: 'همه تورها', to: '/tours' },
-                  { label: 'ایروان', to: '/tours/yerevan' }, { label: 'وان', to: '/tours/van' },
-                  { label: 'استانبول', to: '/tours/istanbul' }, { label: 'دبی', to: '/tours/dubai' },
-                  { label: 'روسیه', to: '/tours/russia' }, { label: 'ترابزون', to: '/tours/trabzon' },
-                  { label: 'باتومی', to: '/tours/batumi' }, { label: 'تفلیس', to: '/tours/tbilisi' },
-                  { label: 'باکو', to: '/tours/baku' }, { label: 'اربیل', to: '/tours/erbil' },
-                  { label: 'عمان', to: '/tours/oman' }, { label: 'تورهای نوروز و مناسبتی', to: '/tours/nowruz' },
-                  { label: 'کریسمس و سال نو', to: '/tours/christmas-newyear' }, { label: 'هالووین', to: '/tours/halloween' },
+                { label: t('تورهای خارجی'), active: location.pathname.startsWith('/tours'), items: [
+                  { label: t('همه تورها'), to: '/tours' },
+                  { label: t('ایروان'), to: '/tours/yerevan' }, { label: t('وان'), to: '/tours/van' },
+                  { label: t('استانبول'), to: '/tours/istanbul' }, { label: t('دبی'), to: '/tours/dubai' },
+                  { label: t('روسیه'), to: '/tours/russia' }, { label: t('ترابزون'), to: '/tours/trabzon' },
+                  { label: t('باتومی'), to: '/tours/batumi' }, { label: t('تفلیس'), to: '/tours/tbilisi' },
+                  { label: t('باکو'), to: '/tours/baku' }, { label: t('اربیل'), to: '/tours/erbil' },
+                  { label: t('عمان'), to: '/tours/oman' }, { label: t('تورهای نوروز و مناسبتی'), to: '/tours/nowruz' },
+                  { label: t('کریسمس و سال نو'), to: '/tours/christmas-newyear' }, { label: t('هالووین'), to: '/tours/halloween' },
                 ]},
-                { label: 'ویزا و سلامت', active: location.pathname.startsWith('/visa') || location.pathname.startsWith('/medical-tourism'), items: [
-                  { label: 'راهنمای ویزا', to: '/visa' }, { label: 'ویزای درمانی ایران', to: '/visa/iran-medical' },
-                  { label: 'ویزای درمانی عراق', to: '/visa/iran-medical/iraq' }, { label: 'ویزای درمانی افغانستان', to: '/visa/iran-medical/afghanistan' },
-                  { label: 'ویزای درمانی پاکستان', to: '/visa/iran-medical/pakistan' }, { label: 'ویزای درمانی آذربایجان', to: '/visa/iran-medical/azerbaijan' },
-                  { label: 'ویزای درمانی ترکیه', to: '/visa/iran-medical/turkey' }, { label: 'ویزای درمانی ارمنستان', to: '/visa/iran-medical/armenia' },
-                  { label: 'ویزای درمانی گرجستان', to: '/visa/iran-medical/georgia' }, { label: 'مدارک لازم', to: '/visa/iran-medical/documents' },
-                  { label: 'هزینه ویزا', to: '/visa/iran-medical/cost' }, { label: 'ویزای همراه بیمار', to: '/visa/iran-medical/companion' },
-                  { label: 'گردشگری سلامت', to: '/medical-tourism' }, { label: 'عراق', to: '/medical-tourism/iraq' },
-                  { label: 'افغانستان', to: '/medical-tourism/afghanistan' }, { label: 'پاکستان', to: '/medical-tourism/pakistan' },
-                  { label: 'آذربایجان', to: '/medical-tourism/azerbaijan' }, { label: 'ترکیه', to: '/medical-tourism/turkey' },
-                  { label: 'ارمنستان', to: '/medical-tourism/armenia' }, { label: 'گرجستان', to: '/medical-tourism/georgia' },
+                { label: t('ویزا و سلامت'), active: location.pathname.startsWith('/visa') || location.pathname.startsWith('/medical-tourism'), items: [
+                  { label: t('راهنمای ویزا'), to: '/visa' }, { label: t('ویزای درمانی ایران'), to: '/visa/iran-medical' },
+                  { label: t('ویزای درمانی عراق'), to: '/visa/iran-medical/iraq' }, { label: t('ویزای درمانی افغانستان'), to: '/visa/iran-medical/afghanistan' },
+                  { label: t('ویزای درمانی پاکستان'), to: '/visa/iran-medical/pakistan' }, { label: t('ویزای درمانی آذربایجان'), to: '/visa/iran-medical/azerbaijan' },
+                  { label: t('ویزای درمانی ترکیه'), to: '/visa/iran-medical/turkey' }, { label: t('ویزای درمانی ارمنستان'), to: '/visa/iran-medical/armenia' },
+                  { label: t('ویزای درمانی گرجستان'), to: '/visa/iran-medical/georgia' }, { label: t('مدارک لازم'), to: '/visa/iran-medical/documents' },
+                  { label: t('هزینه ویزا'), to: '/visa/iran-medical/cost' }, { label: t('ویزای همراه بیمار'), to: '/visa/iran-medical/companion' },
+                  { label: t('گردشگری سلامت'), to: '/medical-tourism' }, { label: t('عراق'), to: '/medical-tourism/iraq' },
+                  { label: t('افغانستان'), to: '/medical-tourism/afghanistan' }, { label: t('پاکستان'), to: '/medical-tourism/pakistan' },
+                  { label: t('آذربایجان'), to: '/medical-tourism/azerbaijan' }, { label: t('ترکیه'), to: '/medical-tourism/turkey' },
+                  { label: t('ارمنستان'), to: '/medical-tourism/armenia' }, { label: t('گرجستان'), to: '/medical-tourism/georgia' },
                 ]},
-                { label: 'خدمات سفر', active: location.pathname.startsWith('/hotels') || location.pathname.startsWith('/flights') || location.pathname.startsWith('/taxi'), items: [
-                  { label: 'رزرو هتل', to: '/hotels' }, { label: 'هتل وان', to: '/hotels/van' },
-                  { label: 'هتل ارومیه', to: '/hotels/urmia' }, { label: 'هتل استانبول', to: '/hotels/istanbul' },
-                  { label: 'هتل اربیل', to: '/hotels/erbil' }, { label: 'هتل باکو', to: '/hotels/baku' },
-                  { label: 'رزرو گروهی هتل', to: '/hotels/groups' }, { label: 'بلیط هواپیما', to: '/flights' },
-                  { label: 'وان به استانبول', to: '/flights/van-istanbul' }, { label: 'استانبول به مقاصد جهان', to: '/flights/istanbul-worldwide' },
-                  { label: 'تاکسی ارومیه به فرودگاه وان', to: '/taxi/urmia-van-airport' },
+                { label: t('خدمات سفر'), active: location.pathname.startsWith('/hotels') || location.pathname.startsWith('/flights') || location.pathname.startsWith('/taxi'), items: [
+                  { label: t('رزرو هتل'), to: '/hotels' }, { label: t('هتل وان'), to: '/hotels/van' },
+                  { label: t('هتل ارومیه'), to: '/hotels/urmia' }, { label: t('هتل استانبول'), to: '/hotels/istanbul' },
+                  { label: t('هتل اربیل'), to: '/hotels/erbil' }, { label: t('هتل باکو'), to: '/hotels/baku' },
+                  { label: t('رزرو گروهی هتل'), to: '/hotels/groups' }, { label: t('بلیط هواپیما'), to: '/flights' },
+                  { label: t('وان به استانبول'), to: '/flights/van-istanbul' }, { label: t('استانبول به مقاصد جهان'), to: '/flights/istanbul-worldwide' },
+                  { label: t('تاکسی ارومیه به فرودگاه وان'), to: '/taxi/urmia-van-airport' },
                 ]},
               ].map((group) => (
                 <div key={group.label} className="relative group">
                   <button type="button" aria-haspopup="true" className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${group.active ? 'text-primary-700 bg-primary-50' : 'text-gray-600 hover:text-primary-700 hover:bg-sand-50'}`}>
                     {group.label} ▾
                   </button>
-                  <div className="absolute right-0 top-full hidden group-hover:block group-focus-within:block w-64 max-h-[75vh] overflow-y-auto rounded-xl bg-white shadow-xl border border-sand-100 p-2">
+                  <div className={`absolute ${rtl ? "right-0" : "left-0"} top-full hidden group-hover:block group-focus-within:block w-64 max-h-[75vh] overflow-y-auto rounded-xl bg-white shadow-xl border border-sand-100 p-2`}>
                     {group.items.map((item) => (
                       <Link key={item.to} to={item.to} className={`block rounded-lg px-3 py-2 text-sm ${location.pathname === item.to ? 'text-primary-700 bg-primary-50' : 'text-gray-600 hover:bg-primary-50 hover:text-primary-700'}`}>
                         {item.label}
@@ -92,11 +139,11 @@ export default function Layout({ children }: LayoutProps) {
                   </div>
                 </div>
               ))}
-              <Link to="/blog" className={`px-3 py-2 rounded-lg text-sm font-medium ${location.pathname.startsWith('/blog') ? 'text-primary-700 bg-primary-50' : 'text-gray-600 hover:text-primary-700 hover:bg-sand-50'}`}>مقالات</Link>
+              <Link to="/blog" className={`px-3 py-2 rounded-lg text-sm font-medium ${location.pathname.startsWith('/blog') ? 'text-primary-700 bg-primary-50' : 'text-gray-600 hover:text-primary-700 hover:bg-sand-50'}`}>{t('مقالات')}</Link>
               <div className="relative group">
                 <button type="button" aria-haspopup="true" className={`px-3 py-2 rounded-lg text-sm font-medium ${['/about','/license','/faq','/contact'].includes(location.pathname) ? 'text-primary-700 bg-primary-50' : 'text-gray-600 hover:text-primary-700 hover:bg-sand-50'}`}>درباره و پشتیبانی ▾</button>
-                <div className="absolute left-0 top-full hidden group-hover:block group-focus-within:block w-52 rounded-xl bg-white shadow-xl border border-sand-100 p-2">
-                  {[{label:'درباره آکای تراول',to:'/about'},{label:'مجوز فعالیت',to:'/license'},{label:'سوالات متداول',to:'/faq'},{label:'تماس با ما',to:'/contact'}].map(item => <Link key={item.to} to={item.to} className="block rounded-lg px-3 py-2 text-sm text-gray-600 hover:bg-primary-50 hover:text-primary-700">{item.label}</Link>)}
+                <div className={`absolute ${rtl ? "left-0" : "right-0"} top-full hidden group-hover:block group-focus-within:block w-52 rounded-xl bg-white shadow-xl border border-sand-100 p-2`}>
+                  {[{label:t('درباره آکای تراول'),to:'/about'},{label:t('مجوز فعالیت'),to:'/license'},{label:t('سوالات متداول'),to:'/faq'},{label:t('تماس با ما'),to:'/contact'}].map(item => <Link key={item.to} to={item.to} className="block rounded-lg px-3 py-2 text-sm text-gray-600 hover:bg-primary-50 hover:text-primary-700">{item.label}</Link>)}
                 </div>
               </div>
             </nav>
@@ -111,18 +158,18 @@ export default function Layout({ children }: LayoutProps) {
                 {site.phone}
               </a>
               <a
-                href={waLink('خدمات آکای تراول')}
+                href={waLink(t('خدمات آکای تراول'))}
                 target="_blank"
                 rel="nofollow noopener"
                 className="inline-flex items-center gap-1 bg-green-500 hover:bg-green-600 text-white text-sm font-semibold px-3 py-2 rounded-lg transition-colors"
               >
                 <MessageCircle size={16} />
-                <span className="hidden sm:inline">واتساپ</span>
+                <span className="hidden sm:inline">{t('واتساپ')}</span>
               </a>
               <button
                 onClick={() => setMenuOpen(!menuOpen)}
                 className="lg:hidden p-2 rounded-lg text-gray-600 hover:bg-sand-50"
-                aria-label="منو"
+                aria-label={t('منو')}
               >
                 {menuOpen ? <X size={22} /> : <Menu size={22} />}
               </button>
@@ -133,19 +180,19 @@ export default function Layout({ children }: LayoutProps) {
           {menuOpen && (
             <nav className="lg:hidden border-t border-sand-100 py-3 max-h-[75vh] overflow-y-auto">
               <div className="flex flex-col gap-1">
-                <Link to="/" className="px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-sand-50">خانه</Link>
+                <Link to="/" className="px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-sand-50">{t('خانه')}</Link>
                 {[
-                  { title: 'تورهای خارجی', items: [
-                    {label:'همه تورها',to:'/tours'},{label:'ایروان',to:'/tours/yerevan'},{label:'وان',to:'/tours/van'},{label:'استانبول',to:'/tours/istanbul'},{label:'دبی',to:'/tours/dubai'},{label:'روسیه',to:'/tours/russia'},{label:'ترابزون',to:'/tours/trabzon'},{label:'باتومی',to:'/tours/batumi'},{label:'تفلیس',to:'/tours/tbilisi'},{label:'باکو',to:'/tours/baku'},{label:'اربیل',to:'/tours/erbil'},{label:'عمان',to:'/tours/oman'},{label:'نوروز',to:'/tours/nowruz'},{label:'کریسمس و سال نو',to:'/tours/christmas-newyear'},{label:'هالووین',to:'/tours/halloween'}
+                  { title: t('تورهای خارجی'), items: [
+                    {label:t('همه تورها'),to:'/tours'},{label:t('ایروان'),to:'/tours/yerevan'},{label:t('وان'),to:'/tours/van'},{label:t('استانبول'),to:'/tours/istanbul'},{label:t('دبی'),to:'/tours/dubai'},{label:t('روسیه'),to:'/tours/russia'},{label:t('ترابزون'),to:'/tours/trabzon'},{label:t('باتومی'),to:'/tours/batumi'},{label:t('تفلیس'),to:'/tours/tbilisi'},{label:t('باکو'),to:'/tours/baku'},{label:t('اربیل'),to:'/tours/erbil'},{label:t('عمان'),to:'/tours/oman'},{label:t('نوروز'),to:'/tours/nowruz'},{label:t('کریسمس و سال نو'),to:'/tours/christmas-newyear'},{label:t('هالووین'),to:'/tours/halloween'}
                   ]},
-                  { title: 'ویزا و گردشگری سلامت', items: [
-                    {label:'راهنمای ویزا',to:'/visa'},{label:'ویزای درمانی ایران',to:'/visa/iran-medical'},{label:'ویزای درمانی عراق',to:'/visa/iran-medical/iraq'},{label:'ویزای درمانی افغانستان',to:'/visa/iran-medical/afghanistan'},{label:'ویزای درمانی پاکستان',to:'/visa/iran-medical/pakistan'},{label:'ویزای درمانی آذربایجان',to:'/visa/iran-medical/azerbaijan'},{label:'ویزای درمانی ترکیه',to:'/visa/iran-medical/turkey'},{label:'ویزای درمانی ارمنستان',to:'/visa/iran-medical/armenia'},{label:'ویزای درمانی گرجستان',to:'/visa/iran-medical/georgia'},{label:'مدارک لازم',to:'/visa/iran-medical/documents'},{label:'هزینه ویزا',to:'/visa/iran-medical/cost'},{label:'ویزای همراه بیمار',to:'/visa/iran-medical/companion'},{label:'گردشگری سلامت',to:'/medical-tourism'},{label:'عراق',to:'/medical-tourism/iraq'},{label:'افغانستان',to:'/medical-tourism/afghanistan'},{label:'پاکستان',to:'/medical-tourism/pakistan'},{label:'آذربایجان',to:'/medical-tourism/azerbaijan'},{label:'ترکیه',to:'/medical-tourism/turkey'},{label:'ارمنستان',to:'/medical-tourism/armenia'},{label:'گرجستان',to:'/medical-tourism/georgia'}
+                  { title: t('ویزا و سلامت'), items: [
+                    {label:t('راهنمای ویزا'),to:'/visa'},{label:t('ویزای درمانی ایران'),to:'/visa/iran-medical'},{label:t('ویزای درمانی عراق'),to:'/visa/iran-medical/iraq'},{label:t('ویزای درمانی افغانستان'),to:'/visa/iran-medical/afghanistan'},{label:t('ویزای درمانی پاکستان'),to:'/visa/iran-medical/pakistan'},{label:t('ویزای درمانی آذربایجان'),to:'/visa/iran-medical/azerbaijan'},{label:t('ویزای درمانی ترکیه'),to:'/visa/iran-medical/turkey'},{label:t('ویزای درمانی ارمنستان'),to:'/visa/iran-medical/armenia'},{label:t('ویزای درمانی گرجستان'),to:'/visa/iran-medical/georgia'},{label:t('مدارک لازم'),to:'/visa/iran-medical/documents'},{label:t('هزینه ویزا'),to:'/visa/iran-medical/cost'},{label:t('ویزای همراه بیمار'),to:'/visa/iran-medical/companion'},{label:t('گردشگری سلامت'),to:'/medical-tourism'},{label:t('عراق'),to:'/medical-tourism/iraq'},{label:t('افغانستان'),to:'/medical-tourism/afghanistan'},{label:t('پاکستان'),to:'/medical-tourism/pakistan'},{label:t('آذربایجان'),to:'/medical-tourism/azerbaijan'},{label:t('ترکیه'),to:'/medical-tourism/turkey'},{label:t('ارمنستان'),to:'/medical-tourism/armenia'},{label:t('گرجستان'),to:'/medical-tourism/georgia'}
                   ]},
-                  { title: 'خدمات سفر', items: [
-                    {label:'رزرو هتل',to:'/hotels'},{label:'هتل وان',to:'/hotels/van'},{label:'هتل ارومیه',to:'/hotels/urmia'},{label:'هتل استانبول',to:'/hotels/istanbul'},{label:'هتل اربیل',to:'/hotels/erbil'},{label:'هتل باکو',to:'/hotels/baku'},{label:'رزرو گروهی هتل',to:'/hotels/groups'},{label:'بلیط هواپیما',to:'/flights'},{label:'وان به استانبول',to:'/flights/van-istanbul'},{label:'استانبول به مقاصد جهان',to:'/flights/istanbul-worldwide'},{label:'تاکسی ارومیه به فرودگاه وان',to:'/taxi/urmia-van-airport'}
+                  { title: t('خدمات سفر'), items: [
+                    {label:t('رزرو هتل'),to:'/hotels'},{label:t('هتل وان'),to:'/hotels/van'},{label:t('هتل ارومیه'),to:'/hotels/urmia'},{label:t('هتل استانبول'),to:'/hotels/istanbul'},{label:t('هتل اربیل'),to:'/hotels/erbil'},{label:t('هتل باکو'),to:'/hotels/baku'},{label:t('رزرو گروهی هتل'),to:'/hotels/groups'},{label:t('بلیط هواپیما'),to:'/flights'},{label:t('وان به استانبول'),to:'/flights/van-istanbul'},{label:t('استانبول به مقاصد جهان'),to:'/flights/istanbul-worldwide'},{label:t('تاکسی ارومیه به فرودگاه وان'),to:'/taxi/urmia-van-airport'}
                   ]},
-                  { title: 'درباره و پشتیبانی', items: [
-                    {label:'درباره ما',to:'/about'},{label:'مجوز فعالیت',to:'/license'},{label:'مقالات گردشگری',to:'/blog'},{label:'سوالات متداول',to:'/faq'},{label:'تماس با ما',to:'/contact'}
+                  { title: t('درباره و پشتیبانی'), items: [
+                    {label:t('درباره ما'),to:'/about'},{label:t('مجوز فعالیت'),to:'/license'},{label:t('مقالات گردشگری'),to:'/blog'},{label:t('سوالات متداول'),to:'/faq'},{label:t('تماس با ما'),to:'/contact'}
                   ]}
                 ].map(group => (
                   <section key={group.title} className="border-t border-sand-100 pt-2 mt-1">
@@ -178,15 +225,15 @@ export default function Layout({ children }: LayoutProps) {
                 </div>
                 <p className="font-bold text-white text-lg">{site.name}</p>
               </div>
-              <p className="text-sm text-gray-400 mb-3">{site.slogan}</p>
-              <p className="text-xs text-gray-500 mb-4">{site.license}</p>
+              <p className="text-sm text-gray-400 mb-3">{t(site.slogan)}</p>
+              <p className="text-xs text-gray-500 mb-4">{t(site.license)}</p>
               <div className="flex flex-col gap-2 text-sm">
                 <a href={`tel:${site.phone}`} className="flex items-center gap-2 hover:text-white">
                   <Phone size={16} className="text-accent-400" />
                   {site.phone}
                 </a>
                 <a
-                  href={waLink('خدمات آکای تراول')}
+                  href={waLink(t('خدمات آکای تراول'))}
                   target="_blank"
                   rel="nofollow noopener"
                   className="flex items-center gap-2 hover:text-white"
@@ -199,12 +246,12 @@ export default function Layout({ children }: LayoutProps) {
 
             {/* Tours */}
             <div>
-              <h4 className="font-bold text-white mb-3 text-sm">تورهای محبوب</h4>
+              <h4 className="font-bold text-white mb-3 text-sm">{t('تورهای محبوب')}</h4>
               <ul className="space-y-2">
                 {site.footerLinks.tours.map((link) => (
                   <li key={link.to}>
                     <Link to={link.to} className="text-sm text-gray-400 hover:text-accent-400 transition-colors">
-                      {link.label}
+                      {t(link.label)}
                     </Link>
                   </li>
                 ))}
@@ -213,12 +260,12 @@ export default function Layout({ children }: LayoutProps) {
 
             {/* Hotels */}
             <div>
-              <h4 className="font-bold text-white mb-3 text-sm">هتل‌ها</h4>
+              <h4 className="font-bold text-white mb-3 text-sm">{t('هتل‌ها')}</h4>
               <ul className="space-y-2">
                 {site.footerLinks.hotels.map((link) => (
                   <li key={link.to}>
                     <Link to={link.to} className="text-sm text-gray-400 hover:text-accent-400 transition-colors">
-                      {link.label}
+                      {t(link.label)}
                     </Link>
                   </li>
                 ))}
@@ -227,19 +274,19 @@ export default function Layout({ children }: LayoutProps) {
 
             {/* Company */}
             <div>
-              <h4 className="font-bold text-white mb-3 text-sm">شرکت</h4>
+              <h4 className="font-bold text-white mb-3 text-sm">{t('شرکت')}</h4>
               <ul className="space-y-2">
                 {site.footerLinks.company.map((link) => (
                   <li key={link.to}>
                     <Link to={link.to} className="text-sm text-gray-400 hover:text-accent-400 transition-colors">
-                      {link.label}
+                      {t(link.label)}
                     </Link>
                   </li>
                 ))}
                 {site.footerLinks.services.map((link) => (
                   <li key={link.to}>
                     <Link to={link.to} className="text-sm text-gray-400 hover:text-accent-400 transition-colors">
-                      {link.label}
+                      {t(link.label)}
                     </Link>
                   </li>
                 ))}
@@ -249,7 +296,7 @@ export default function Layout({ children }: LayoutProps) {
 
           {/* Sister Sites */}
           <div className="mt-8 pt-8 border-t border-gray-800">
-            <h4 className="font-bold text-white mb-3 text-sm">همکاران ما</h4>
+            <h4 className="font-bold text-white mb-3 text-sm">{t('همکاران ما')}</h4>
             <div className="flex flex-wrap gap-3">
               {site.sisterSites.map((s) => (
                 <a
@@ -259,7 +306,7 @@ export default function Layout({ children }: LayoutProps) {
                   rel="noopener"
                   className="text-xs bg-gray-800 hover:bg-gray-700 text-gray-300 px-3 py-1.5 rounded-lg transition-colors"
                 >
-                  {s.name}
+                  {t(s.name)}
                 </a>
               ))}
             </div>
@@ -267,8 +314,8 @@ export default function Layout({ children }: LayoutProps) {
 
           {/* Bottom */}
           <div className="mt-8 pt-6 border-t border-gray-800 text-center text-xs text-gray-500">
-            <p>© ۱۴۰۴ {site.fullName} — تمامی حقوق محفوظ است.</p>
-            <p className="mt-1">{site.license}</p>
+            <p>© {new Date().getFullYear()} {t(site.fullName)} — {t('تمامی حقوق محفوظ است.')}</p>
+            <p className="mt-1">{t(site.license)}</p>
           </div>
         </div>
       </footer>
@@ -283,7 +330,7 @@ export default function Layout({ children }: LayoutProps) {
           تماس
         </a>
         <a
-          href={waLink('خدمات آکای تراول')}
+          href={waLink(t('خدمات آکای تراول'))}
           target="_blank"
           rel="nofollow noopener"
           className="flex-1 flex items-center justify-center gap-2 bg-green-500 text-white font-semibold py-3 rounded-xl shadow-lg"
