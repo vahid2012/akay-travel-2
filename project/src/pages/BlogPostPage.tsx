@@ -96,6 +96,8 @@ export default function BlogPostPage() {
               <p className="mt-2 text-sm leading-7 text-gray-700">برای شروع، کشور مبدأ و زبان ترجیحی را اعلام کنید؛ در پیام نخست نیازی به ارسال مدارک پزشکی یا اطلاعات حساس نیست.</p>
               <div className="mt-4 flex flex-wrap gap-3">
                 <Link to="/visa/iran-medical" className="rounded-xl border border-primary-700 px-4 py-2 text-sm font-semibold text-primary-800">راهنمای ویزای درمانی</Link>
+                <a href="https://ht.mcth.ir/" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-primary-700 px-4 py-2 text-sm font-semibold text-primary-800">سامانه گردشگری سلامت</a>
+                <a href="https://evisatraveller.mfa.ir/en/request/" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-primary-700 px-4 py-2 text-sm font-semibold text-primary-800">سامانه رسمی ویزا</a>
                 <a href={site.whatsapp + '?text=' + encodeURIComponent('سلام، برای بررسی اولیه درخواست ویزای درمانی ایران راهنمایی می‌خواهم.')} target="_blank" rel="nofollow noopener" className="rounded-xl bg-green-600 px-4 py-2 text-sm font-bold text-white">گفتگو در واتساپ</a>
               </div>
             </div>
