@@ -20,7 +20,7 @@ export default function MedicalTourismPage() {
   if (country && !market) return <NotFoundPage />;
   const context = market ? 'هماهنگی سفر درمانی از ' + market.name + ' به ایران' : 'گردشگری سلامت و هماهنگی سفر درمانی به ایران';
   const title = context + ' | آکای تراول';
-  const description = 'آکای تراول به‌عنوان هماهنگ‌کننده سفر، درخواست متقاضیان را دریافت و در هماهنگی اولیه ارتباط با مراکز درمانی، سفر و اقامت در ایران کمک می‌کند.';
+  const description = market ? `آکای تراول با مجوز گردشگری سلامت و کد وزارت امور خارجه ایران، درخواست و پیگیری ویزای درمانی متقاضیان ${market.name} و هماهنگی سفر و اقامت به ایران را انجام می‌دهد.` : 'آکای تراول با مجوز گردشگری سلامت، عضویت در سامانه مربوط و کد وزارت امور خارجه ایران، امور درخواست و پیگیری ویزای درمانی و هماهنگی سفر و اقامت متقاضیان خارجی را انجام می‌دهد.';
 
   return <>
     <SeoHead title={title} description={description} canonical={site.url + '/medical-tourism' + (market ? '/' + market.slug : '')} jsonLd={{
@@ -33,12 +33,12 @@ export default function MedicalTourismPage() {
       <div className="max-w-6xl mx-auto px-4 py-14 md:py-20">
         <p className="text-accent-300 text-sm font-semibold mb-3">AKAY TRAVEL · MEDICAL TOURISM</p>
         <h1 className="text-3xl md:text-5xl font-extrabold leading-tight max-w-3xl">{market ? context : 'گردشگری سلامت؛ هماهنگی سفر درمانی به ایران'}</h1>
-        <p className="text-white/80 leading-8 mt-5 max-w-3xl">آکای تراول به‌عنوان هماهنگ‌کننده سفر، درخواست اولیه شما را دریافت می‌کند و برای ارتباط با مراکز درمانی، برنامه‌ریزی سفر و خدمات اقامت و همراهی، هماهنگی‌های لازم را پیگیری می‌کند.</p>
+        <p className="text-white/80 leading-8 mt-5 max-w-3xl">آکای تراول دارای مجوز گردشگری سلامت، عضو سامانه مربوط و دارای کد از وزارت امور خارجه ایران است. مجموعه، درخواست و پیگیری ویزای درمانی را از طرف متقاضی انجام می‌دهد و در هماهنگی ارتباط با مراکز درمانی، سفر، اقامت و خدمات همراهی کمک می‌کند.</p>
         <div className="flex flex-wrap gap-3 mt-8">
           <a href={waLink(context)} target="_blank" rel="nofollow noopener" className="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 px-5 py-3 rounded-xl font-bold"><MessageCircle size={19}/> درخواست هماهنگی در واتساپ</a>
           <a href={'tel:' + site.phoneIntl} className="inline-flex items-center gap-2 border border-white/40 px-5 py-3 rounded-xl font-semibold">تماس با آکای تراول</a>
         </div>
-        <p className="text-xs text-white/60 mt-4">آکای تراول هماهنگ‌کننده سفر است و تشخیص، تجویز یا انجام درمان پزشکی را بر عهده ندارد.</p>
+        <p className="text-xs text-white/60 mt-4">آکای تراول امور درخواست و پیگیری ویزای درمانی و هماهنگی سفر را انجام می‌دهد؛ تشخیص، تجویز و انجام درمان پزشکی بر عهده پزشک و مرکز درمانی دارای صلاحیت است.</p>
       </div>
     </section>
     <section className="max-w-6xl mx-auto px-4 py-12 md:py-16">
