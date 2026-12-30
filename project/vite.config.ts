@@ -10,6 +10,11 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  ssr: {
+    resolve: {
+      externalConditions: ['node', 'module-sync'],
+    },
+  },
   optimizeDeps: {
     exclude: ['lucide-react'],
   },

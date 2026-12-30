@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, MemoryRouter, Routes, Route } from 'react-router-dom';
+export { MemoryRouter };
 import Layout from '@/components/Layout';
 import HomePage from '@/pages/HomePage';
 import ToursPage from '@/pages/ToursPage';
@@ -20,33 +21,39 @@ import VisaPage from '@/pages/VisaPage';
 import MedicalVisaLandingPage from '@/pages/MedicalVisaLandingPage';
 import NotFoundPage from '@/pages/NotFoundPage';
 
+export function AppRoutes() {
+  return (
+    <Layout>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/tours" element={<ToursPage />} />
+        <Route path="/tours/:slug" element={<TourOrSeasonal />} />
+        <Route path="/hotels" element={<HotelsPage />} />
+        <Route path="/hotels/:slug" element={<HotelPage />} />
+        <Route path="/flights" element={<FlightsPage />} />
+        <Route path="/flights/:slug" element={<FlightPage />} />
+        <Route path="/taxi/:slug" element={<TaxiPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/license" element={<LicensePage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/blog" element={<BlogPage />} />
+        <Route path="/blog/:slug" element={<BlogPostPage />} />
+        <Route path="/faq" element={<FaqPage />} />
+        <Route path="/visa" element={<VisaPage />} />
+        <Route path="/visa/iran-medical" element={<MedicalVisaLandingPage />} />
+        <Route path="/visa/iran-medical/:slug" element={<MedicalVisaLandingPage />} />
+        <Route path="/medical-tourism" element={<MedicalTourismPage />} />
+        <Route path="/medical-tourism/:country" element={<MedicalTourismPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </Layout>
+  );
+}
+
 function App() {
   return (
     <BrowserRouter>
-      <Layout>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/tours" element={<ToursPage />} />
-          <Route path="/tours/:slug" element={<TourOrSeasonal />} />
-          <Route path="/hotels" element={<HotelsPage />} />
-          <Route path="/hotels/:slug" element={<HotelPage />} />
-          <Route path="/flights" element={<FlightsPage />} />
-          <Route path="/flights/:slug" element={<FlightPage />} />
-          <Route path="/taxi/:slug" element={<TaxiPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/license" element={<LicensePage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/blog" element={<BlogPage />} />
-          <Route path="/blog/:slug" element={<BlogPostPage />} />
-          <Route path="/faq" element={<FaqPage />} />
-          <Route path="/visa" element={<VisaPage />} />
-          <Route path="/visa/iran-medical" element={<MedicalVisaLandingPage />} />
-          <Route path="/visa/iran-medical/:slug" element={<MedicalVisaLandingPage />} />
-          <Route path="/medical-tourism" element={<MedicalTourismPage />} />
-          <Route path="/medical-tourism/:country" element={<MedicalTourismPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </Layout>
+      <AppRoutes />
     </BrowserRouter>
   );
 }
