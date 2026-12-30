@@ -17,4 +17,12 @@
   <url><loc>https://turmur.ir/flights</loc><priority>0.8</priority></url>
   <url><loc>https://turmur.ir/about</loc><priority>0.5</priority></url>
   <url><loc>https://turmur.ir/contact</loc><priority>0.7</priority></url>
+  <url><loc>https://turmur.ir/medical-tourism</loc><priority>0.8</priority></url>
+  <url><loc>https://turmur.ir/medical-tourism/iraq</loc><priority>0.7</priority></url>
+  <url><loc>https://turmur.ir/medical-tourism/afghanistan</loc><priority>0.7</priority></url>
+  <url><loc>https://turmur.ir/medical-tourism/azerbaijan</loc><priority>0.7</priority></url>
+  <url><loc>https://turmur.ir/medical-tourism/pakistan</loc><priority>0.7</priority></url>
+  <url><loc>https://turmur.ir/medical-tourism/turkey</loc><priority>0.7</priority></url>
+  <url><loc>https://turmur.ir/medical-tourism/armenia</loc><priority>0.7</priority></url>
+  <url><loc>https://turmur.ir/medical-tourism/georgia</loc><priority>0.7</priority></url>
 </urlset>
