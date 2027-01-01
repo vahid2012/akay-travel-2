@@ -52,7 +52,6 @@ export default function BlogPostPage() {
       headline: post.title,
       description: post.metaDescription,
       image: post.heroImage,
-      datePublished: post.date,
       author: { '@type': 'Organization', name: site.fullName },
       publisher: { '@type': 'Organization', name: site.fullName },
     },

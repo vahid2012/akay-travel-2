@@ -9,7 +9,8 @@ import FaqAccordion from '@/components/FaqAccordion';
 import RelatedLinks from '@/components/RelatedLinks';
 import CtaBox from '@/components/CtaBox';
 import TourCard from '@/components/TourCard';
-import { getTour, tours } from '@/data/tours';
+import { getTour } from '@/data/tours';
+import { getBlogPost } from '@/data/blog';
 import { getHotel } from '@/data/hotels';
 import { site, waLink } from '@/data/site';
 
@@ -43,10 +44,10 @@ export default function TourPage() {
     return { label: hotel ? hotel.title : `هتل ${h}`, to: `/hotels/${h}` };
   });
 
-  const blogLinks = tour.relatedBlog.map((b) => ({
-    label: 'مقاله مرتبط',
-    to: `/blog/${b}`,
-  }));
+  const blogLinks = tour.relatedBlog.map((b) => {
+    const post = getBlogPost(b);
+    return { label: post?.title || `راهنمای ${b.replace(/-/g, ' ')}`, to: `/blog/${b}` };
+  });
 
   const jsonLd = [
     {
@@ -55,12 +56,6 @@ export default function TourPage() {
       name: tour.title,
       description: tour.metaDescription,
       image: tour.heroImage,
-      offers: {
-        '@type': 'Offer',
-        price: tour.priceFrom,
-        priceCurrency: 'IRR',
-        availability: 'https://schema.org/InStock',
-      },
       provider: {
         '@type': 'TravelAgency',
         name: site.fullName,
@@ -176,6 +171,12 @@ export default function TourPage() {
             external={tour.sisterSite ? [{ name: tour.sisterSite.name, url: tour.sisterSite.url, badge: 'همکار تخصصی' }] : undefined}
           />
         </div>
+
+        {blogLinks.length > 0 && (
+          <div className="mb-8">
+            <RelatedLinks title="راهنماهای سفر مرتبط" items={blogLinks} />
+          </div>
+        )}
 
         {/* Related Tours */}
         {relatedTourCards.length > 0 && (

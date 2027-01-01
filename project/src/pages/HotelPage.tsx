@@ -1,5 +1,5 @@
 import { useParams, Navigate } from 'react-router-dom';
-import { Check, Star } from 'lucide-react';
+import { Check } from 'lucide-react';
 import SeoHead from '@/components/SeoHead';
 import Hero from '@/components/Hero';
 import Breadcrumbs, { buildBreadcrumbJsonLd } from '@/components/Breadcrumbs';
@@ -49,11 +49,6 @@ export default function HotelPage() {
         '@type': 'PostalAddress',
         addressLocality: hotel.city,
       },
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '4.5',
-        reviewCount: '120',
-      },
     },
     {
       '@context': 'https://schema.org',
@@ -88,12 +83,6 @@ export default function HotelPage() {
             <p className="text-gray-600 leading-relaxed">{hotel.intro}</p>
           </div>
           <div className="bg-white rounded-2xl shadow-card p-6 text-center">
-            <div className="flex items-center justify-center gap-1 mb-3">
-              {[1, 2, 3, 4, 5].map((i) => (
-                <Star key={i} size={20} className="text-accent-500 fill-accent-500" />
-              ))}
-            </div>
-            <p className="text-sm text-gray-500 mb-3">امتیاز مسافران</p>
             <p className="text-2xl font-bold text-primary-700 mb-4">{hotel.priceFrom}</p>
             <a
               href={`tel:${site.phone}`}

@@ -14,7 +14,7 @@ export default function Hero({ title, subtitle, image, primaryCta, secondaryCta 
   return (
     <>
       <section className="relative h-[420px] md:h-[520px] flex items-center justify-center overflow-hidden">
-        <img src={image} alt={title} className="absolute inset-0 w-full h-full object-cover" />
+        <img src={image} alt={`${title} — تصویر مرتبط با راهنمای سفر و خدمات آکای تراول`} loading="eager" fetchPriority="high" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/60" />
         <div className="relative z-10 text-center px-4 max-w-3xl">
           <h1 className="text-2xl md:text-4xl font-bold text-white mb-4 leading-tight">{title}</h1>
